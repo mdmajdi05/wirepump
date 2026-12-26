@@ -6,12 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "shard": "node scripts/shard-script.js",
+    "verify": "node scripts/verify-site.js"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "@tanstack/react-query": "^5.108.9",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-redux": "^9.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

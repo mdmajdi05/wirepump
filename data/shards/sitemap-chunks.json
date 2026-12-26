@@ -1,0 +1,44 @@
+[
+  {
+    "chunkId": "0",
+    "kind": "static",
+    "file": "",
+    "urlCount": 12
+  },
+  {
+    "chunkId": "1",
+    "kind": "categories",
+    "file": "",
+    "urlCount": 146
+  },
+  {
+    "chunkId": "2",
+    "kind": "industries",
+    "file": "",
+    "urlCount": 8
+  },
+  {
+    "chunkId": "3",
+    "kind": "blog",
+    "file": "",
+    "urlCount": 8
+  },
+  {
+    "chunkId": "4",
+    "kind": "products",
+    "file": "sitemap-products-0.json",
+    "urlCount": 45000
+  },
+  {
+    "chunkId": "5",
+    "kind": "products",
+    "file": "sitemap-products-1.json",
+    "urlCount": 45000
+  },
+  {
+    "chunkId": "6",
+    "kind": "products",
+    "file": "sitemap-products-2.json",
+    "urlCount": 29510
+  }
+]

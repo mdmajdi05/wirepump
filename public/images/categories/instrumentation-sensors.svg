@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF3F8"/>
+      <stop offset="100%" stop-color="#D4DFEC"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#245B91"/>
+      <stop offset="100%" stop-color="#142D4E"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="45%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#B8C8DA" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="120" x2="800" y2="120"/><line x1="0" y1="240" x2="800" y2="240"/>
+    <line x1="0" y1="360" x2="800" y2="360"/><line x1="0" y1="480" x2="800" y2="480"/>
+    <line x1="160" y1="0" x2="160" y2="600"/><line x1="320" y1="0" x2="320" y2="600"/>
+    <line x1="480" y1="0" x2="480" y2="600"/><line x1="640" y1="0" x2="640" y2="600"/>
+  </g>
+  <!-- Shielded sensor cable curve -->
+  <path d="M510 385 C610 385 650 310 610 220 C585 162 545 150 510 150" fill="none" stroke="#142D4E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M510 385 C610 385 650 310 610 220 C585 162 545 150 510 150" fill="none" stroke="#F08A24" stroke-width="2" stroke-dasharray="10 8"/>
+  <!-- Pressure Transmitter left -->
+  <ellipse cx="270" cy="488" rx="85" ry="15" fill="#142D4E" opacity="0.14"/>
+  <rect x="242" y="370" width="56" height="92" rx="4" fill="url(#steel)" stroke="#142D4E" stroke-width="3"/>
+  <rect x="224" y="328" width="92" height="44" rx="4" fill="url(#navy)"/>
+  <circle cx="270" cy="230" r="96" fill="url(#navy)" stroke="#0F233D" stroke-width="6"/>
+  <circle cx="270" cy="230" r="74" fill="#FFFFFF"/>
+  <!-- Scale arcs & waveform -->
+  <path d="M222 252 A55 55 0 1 1 318 252" fill="none" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+  <path d="M222 252 A55 55 0 0 1 298 186" fill="none" stroke="#245B91" stroke-width="8" stroke-linecap="round"/>
+  <line x1="270" y1="230" x2="306" y2="196" stroke="#F08A24" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="270" cy="230" r="9" fill="#142D4E"/>
+  <!-- Proximity Probe / Speed Sensor right -->
+  <ellipse cx="470" cy="488" rx="68" ry="14" fill="#142D4E" opacity="0.14"/>
+  <rect x="442" y="330" width="56" height="125" rx="6" fill="url(#steel)" stroke="#142D4E" stroke-width="3"/>
+  <rect x="430" y="290" width="80" height="42" rx="4" fill="#142D4E"/>
+  <rect x="454" y="138" width="32" height="152" rx="3" fill="url(#steel)" stroke="#142D4E" stroke-width="3"/>
+  <!-- Thread grooves -->
+  <g stroke="#475569" stroke-width="2">
+    <line x1="454" y1="168" x2="486" y2="168"/><line x1="454" y1="184" x2="486" y2="184"/>
+    <line x1="454" y1="200" x2="486" y2="200"/><line x1="454" y1="216" x2="486" y2="216"/>
+    <line x1="454" y1="232" x2="486" y2="232"/><line x1="454" y1="248" x2="486" y2="248"/>
+  </g>
+  <rect x="457" y="114" width="26" height="24" rx="2" fill="#F08A24"/>
+</svg>

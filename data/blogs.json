@@ -1,0 +1,500 @@
+[
+  {
+    "slug": "legacy-parts-obsolescence-sourcing-guide",
+    "title": "Legacy Parts & Obsolescence Sourcing: A Practical Guide for Aviation and Turbine Buyers",
+    "description": "How to research obsolete aviation and gas turbine part numbers, document supersessions and alternates, and brief a sourcing desk for reliable legacy support.",
+    "excerpt": "Legacy part numbers rarely disappear cleanly. This guide explains how to assemble the evidence a sourcing desk needs to trace supersessions, confirm condition and propose alternates without slowing down maintenance.",
+    "category": "Legacy & Obsolescence",
+    "publishedAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "readingMinutes": 4,
+    "relatedCategorySlugs": [
+      "avionics-electronics",
+      "instrumentation-sensors",
+      "valves-actuators",
+      "wire-power-distribution"
+    ],
+    "sections": [
+      {
+        "h2": "Why Legacy Part Numbers Remain a Sourcing Challenge",
+        "paragraphs": [
+          "Older aircraft, gas turbines and industrial packages routinely stay in service long after the original equipment manufacturer has changed a design, consolidated a part family or stopped producing a low-volume component. The part number printed in an old illustrated parts catalogue may still be valid for the installed configuration, yet the supply chain around it has moved on. Buyers then face a familiar question: is the exact item still available, has it been superseded, or is a documented alternate acceptable?",
+          "The answer depends on evidence, not guesswork. A sourcing desk needs enough information to confirm what is currently installed, what changed in later revisions and what documentation your organisation requires before anything is offered. Treating a legacy RFQ as a small research project rather than a single-line price request dramatically improves the quality of the quotations you receive."
+        ]
+      },
+      {
+        "h2": "Start With the Data Plate, Not the Old Invoice",
+        "paragraphs": [
+          "Invoices and spreadsheets are useful history, but they are not proof of identity. Begin with the equipment data plate, the installed component tag or the illustrated parts catalogue figure for the exact serial-number effectivity. Photograph nameplates and any stamped or etched numbers, including dash suffixes and modification letters, because a missing suffix can turn a readily available part into a different assembly entirely.",
+          "If the component has already been removed, record its condition as removed, any visible damage and the reason for removal. For electronic assemblies, note the rack or slot, mod status and any software or firmware labels. For rotating hardware, capture the engine or turbine model, stage or assembly position and whether the replacement is for a single position or a matched set."
+        ]
+      },
+      {
+        "h2": "Document Supersessions and Alternates Carefully",
+        "paragraphs": [
+          "Manufacturers supersede part numbers for many reasons: material changes, supplier transitions, packaging updates or design improvements. Some supersessions are direct replacements; others require a kit, a bracket change or a software update. Never assume one-way interchangeability from a similar-looking number. Ask the supplier to state the relationship explicitly, including any differences in form, fit, function, ratings or documentation.",
+          "Within your own organisation, keep a simple legacy cross-reference log. Record the original part number, equipment serial effectivity, superseded references, the source of the cross-reference and any engineering approval obtained. That log becomes valuable the next time the same platform needs a replacement and prevents different shifts or sites from re-researching the same question."
+        ]
+      },
+      {
+        "h2": "What to Send in a Legacy Part RFQ",
+        "paragraphs": [
+          "A complete legacy request lets the sourcing desk check supply channels without a long round of clarifying questions. Include the following in the body of your email or RFQ form rather than relying on attachments alone:"
+        ],
+        "list": [
+          "Original part number, dash revision and any superseded numbers you already know",
+          "Equipment make, model, serial number and effectivity where available",
+          "Component name, system or assembly position and reason for replacement",
+          "Required quantity and whether matched, paired or serialized sets apply",
+          "Acceptable condition: factory new, new surplus, overhauled, repaired or serviceable",
+          "Mandatory documentation, traceability or approved-alternate requirements",
+          "Target need-by date and delivery destination, with AOG or outage status flagged"
+        ]
+      },
+      {
+        "h2": "Working With Limited Traceability and Condition Options",
+        "paragraphs": [
+          "Legacy supply often means limited quantities and mixed condition options. One lot may be new surplus in aged packaging; another may be overhauled with a release document from a repair station. Be clear about which conditions are acceptable for your application. For non-flight or ground-support equipment, serviceable or repaired options may be entirely reasonable; for airworthiness-critical installations, your quality system will dictate the release documentation required.",
+          "Ask for photographs, preservation status and shelf-life information where relevant. If the offered item carries an alternate part number or a repair or overhaul record, review it against your maintenance manual and quality procedures before issuing a purchase order. A written quotation should identify the exact part being offered, its condition, documentation scope, lead time and commercial terms."
+        ]
+      },
+      {
+        "h2": "Plan Ahead for Repeat Requirements",
+        "paragraphs": [
+          "Obsolescence rarely resolves itself after one purchase. If a platform has multiple units or a long remaining service life, consider forecasting repeat demand for high-wear electronics, sensors, seals and control hardware. Sharing a forward-looking requirements list with your sourcing desk can help identify supply options before an AOG or forced outage forces rushed decisions.",
+          "Finally, separate firm requirements from contingency lines. A quotation that shows what is available now, what requires longer lead time and which alternates would need engineering approval gives maintenance planners a realistic picture. Good legacy sourcing is less about finding a single miracle part and more about building a repeatable, documented process."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "aog-procurement-playbook",
+    "title": "AOG Procurement Playbook: How to Organise an Urgent Aircraft-on-Ground Part Request",
+    "description": "A practical playbook for structuring AOG requests so sourcing desks can act quickly while keeping part identity, documentation and delivery details clear.",
+    "excerpt": "When an aircraft is grounded, speed matters, but vague messages slow everyone down. Here is a disciplined way to structure an AOG request so the right part, paperwork and delivery plan come together fast.",
+    "category": "AOG & Outage Planning",
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4,
+    "relatedCategorySlugs": [
+      "aircraft-engine-parts",
+      "avionics-electronics",
+      "instrumentation-sensors"
+    ],
+    "sections": [
+      {
+        "h2": "What Counts as an AOG Request",
+        "paragraphs": [
+          "Aircraft-on-ground status is not simply a tight deadline. It means an aircraft is out of service and the part is on the critical path to dispatch. Treating every urgent-feeling request as AOG dilutes priority for the events that genuinely need it. Before sending an AOG inquiry, confirm with maintenance control that the aircraft cannot be released without the part or an approved alternative.",
+          "Equally, an AOG part may not be the only item needed. Line maintenance often discovers associated seals, O-rings, fasteners or connectors during the same task. Include those secondary lines in the same request so the desk can check availability together and avoid a second grounding event when a small consumable is missing."
+        ]
+      },
+      {
+        "h2": "Build the One-Screen Request",
+        "paragraphs": [
+          "An effective AOG message can be read on one screen without opening attachments. Put the tail or aircraft registration, aircraft type and engine or system details near the top, followed by the exact part number with dash revision and quantity. State the current location and the airport or warehouse where the part must be delivered, together with the receiving contact and hours.",
+          "Flag AOG and the target return-to-service window in the subject line. If the part has already been removed, note its condition and whether the removed unit needs to be returned for exchange or core credit. Avoid sending a long narrative before the part number; the sourcing desk needs the identifying details first."
+        ]
+      },
+      {
+        "h2": "Documentation Still Matters Under Time Pressure",
+        "paragraphs": [
+          "Urgency does not remove the need for the right paperwork. State up front whether your receiving inspection requires a Certificate of Conformance, an authorized release certificate or traceability records, and whether an alternate condition is acceptable. If you can accept more than one condition, say so explicitly, because flexibility often widens the pool of viable supply options.",
+          "Ask the supplier to confirm what documentation accompanies the specific unit being quoted, not what is generally available for similar parts. For avionics and electronic assemblies, clarify whether exchange, repair or a serviceable unit is acceptable and whether test evidence is required before installation."
+        ]
+      },
+      {
+        "h2": "Escalation and Communication Rhythm",
+        "paragraphs": [
+          "Agree clear checkpoints once the request is sent. Acknowledge receipt, define when you expect an initial availability update and identify who on each side is authorised to make decisions on condition, price or freight. If the part is not available from one source, ask whether an approved alternate or a repair-and-return option exists rather than waiting silently.",
+          "Keep a simple decision log: what was offered, at what price, with which condition and documents, and by when it can reach the aircraft. This reduces confusion when multiple quotes arrive quickly and gives maintenance control a defensible basis for choosing the fastest compliant option."
+        ]
+      },
+      {
+        "h2": "An AOG Message Template",
+        "paragraphs": [
+          "Use this structure for email or the RFQ form so nothing essential is missed:"
+        ],
+        "list": [
+          "Subject: AOG — [aircraft type/tail] — [part number] — [delivery airport]",
+          "Aircraft type, registration, engine or system and current location",
+          "Part number with dash revision, description and required quantity",
+          "Removed component condition and photo references if available",
+          "Required condition and mandatory release or traceability documents",
+          "Delivery airport, receiving contact, hours and target return-to-service time",
+          "Any approved alternates or repair/exchange options you can consider"
+        ]
+      },
+      {
+        "h2": "After the Aircraft Returns to Service",
+        "paragraphs": [
+          "Close the loop internally: record the final part source, documents received and actual lead time, and note any alternate that required engineering review. Reviewing AOG events periodically can reveal repeat failure modes or parts that should be added to a local spares pool.",
+          "If a recurring part is frequently needed at short notice, discuss a stocking or consignment strategy with your procurement team rather than relying on emergency sourcing every time. The goal of an AOG playbook is not only to recover the current event quickly, but to reduce how often the next one catches the organisation unprepared."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "gas-turbine-hot-section-sourcing-guide",
+    "title": "Gas Turbine Hot-Section Sourcing: Blades, Nozzles and Combustion Hardware",
+    "description": "What aviation and power-plant buyers should specify when sourcing gas turbine blades, nozzle segments, combustion liners and transition pieces by quote.",
+    "excerpt": "Hot-section components are stage-specific, condition-sensitive and often long-lead. This guide covers the details that make a turbine hot-section RFQ easier to verify and quote.",
+    "category": "Turbine Sourcing",
+    "publishedAt": "2026-12-04",
+    "updatedAt": "2026-12-04",
+    "readingMinutes": 4,
+    "relatedCategorySlugs": [
+      "turbine-engine-components",
+      "bearings-transmission"
+    ],
+    "sections": [
+      {
+        "h2": "What the Hot Section Covers",
+        "paragraphs": [
+          "In a gas turbine, the hot section generally includes the combustion system and the turbine stages that extract energy from the hot gas stream. Typical parts include fuel nozzles, combustion liners, transition pieces, turbine nozzle segments, stationary vanes, rotating blades, shrouds and seal segments. Because these parts operate at high temperature and stress, small changes in cooling design, coating, material or stage configuration can be significant.",
+          "Buyers request hot-section hardware for planned inspections, combustion turnaround work, forced outages and spare-pool build-up. Whether the turbine is an aero-derivative unit used for mechanical drive or a heavy-duty frame supplying baseload power, the sourcing process starts with unambiguous identification of the engine model, stage and part configuration."
+        ]
+      },
+      {
+        "h2": "Identify the Frame, Stage and Position",
+        "paragraphs": [
+          "A part number alone may not be enough if the same turbine family has multiple frame variants or later upgrade configurations. Provide the engine model and frame designation, unit serial number where available, the stage or assembly position and the drawing or tag reference from the parts catalogue. If the part has been removed, note the position it came from and whether adjacent hardware is being reused.",
+          "For blade sets and nozzle segments, clarify whether you need a single piece, a partial matched set or a full ring set. Some configurations require matched or serialized components to maintain balance or clearance. Tell the sourcing desk about any pairing requirement before it begins checking availability."
+        ]
+      },
+      {
+        "h2": "Condition Choices for Hot-Gas-Path Parts",
+        "paragraphs": [
+          "Hot-section parts are commonly offered across several condition categories, depending on the platform and supply channel. Factory-new hardware may be available for current production engines, while mature frames may rely on new-surplus, overhauled or repaired components. Each condition carries different documentation, traceability and remaining-life considerations.",
+          "State which conditions your maintenance plan and quality system accept. If an overhauled or repaired option is acceptable, ask what inspection and repair records accompany it. If only factory-new or a specific release document will satisfy your engineering authority, make that clear at the RFQ stage so unsuitable offers are not proposed."
+        ]
+      },
+      {
+        "h2": "Documentation and Traceability Expectations",
+        "paragraphs": [
+          "Documentation requirements for hot-section parts vary widely by operator, regulator and application. Buyers may request a Certificate of Conformance, an authorized release certificate, overhaul or repair reports, material and coating traceability, or dimensional and inspection records. Not every supply channel can provide every document for every part.",
+          "Write your mandatory documents into the RFQ line by line. Our desk confirms what is available for the specific quoted item in writing before order placement. Avoid assuming that a listing or general product description guarantees a particular certification; always rely on the written quotation and the receiving inspection process."
+        ]
+      },
+      {
+        "h2": "Planning Around Outage Windows",
+        "paragraphs": [
+          "Hot-section components often have longer lead times than balance-of-plant spares, especially for legacy frames or specialized coatings. Start sourcing well before the planned inspection window and separate firm requirements from contingency items. If an outage date moves, tell the desk promptly so lead-time priorities can be re-sequenced.",
+          "A practical hot-section RFQ package includes the inspection scope, target outage dates, firm and optional line items, and a clear list of acceptable conditions and documents. Send the package as a structured list with one part number per line so availability, condition and lead time can be returned in a single coordinated quotation."
+        ],
+        "list": [
+          "Engine model, frame designation, serial number and unit configuration",
+          "Stage or assembly position and full part number with dash revision",
+          "Single-piece, partial-set or full-ring quantity requirement",
+          "Acceptable condition and mandatory inspection or release documents",
+          "Outage window, target on-site date and delivery point"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "condition-codes-and-release-documentation-guide",
+    "title": "Condition Codes and Release Documentation: A Buyer's Guide to Aviation Parts",
+    "description": "Understand common aviation part condition terms and release documentation so you can specify clear, verifiable requirements in every spare parts RFQ.",
+    "excerpt": "Factory new, new surplus, overhauled, serviceable: these words carry real procurement consequences. Learn how to define condition and documentation clearly in your next RFQ.",
+    "category": "Documentation & Quality",
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-26",
+    "readingMinutes": 4,
+    "relatedCategorySlugs": [
+      "aircraft-engine-parts",
+      "turbine-engine-components",
+      "fuel-hydraulic-pumps",
+      "valves-actuators"
+    ],
+    "sections": [
+      {
+        "h2": "Why Condition Language Matters",
+        "paragraphs": [
+          "In aviation and turbine procurement, condition terms are not marketing labels. They describe the history, state and documentation of a part, and they influence whether an item can be installed, what maintenance action is required and how your quality system must treat it. Ambiguity at the RFQ stage often surfaces later as a rejected delivery or an engineering query.",
+          "Different organisations use condition definitions in slightly different ways. The safest approach is to state the term you require and ask the supplier to describe exactly what it means for the quoted item, including packaging, preservation and accompanying records. The written quotation then becomes the reference for receiving inspection."
+        ]
+      },
+      {
+        "h2": "Factory New, New Surplus and Overhauled",
+        "paragraphs": [
+          "Factory new typically refers to current production supplied in original manufacturer packaging, with standard production documentation. New surplus generally describes unused items produced earlier that may have older packaging, shelf-life considerations or limited traceability. Both are unused, but their documentation and age profile can differ significantly.",
+          "Overhauled describes an item that has been inspected, repaired as necessary and tested to defined standards, usually by an approved facility, with a release document or report. The scope of the overhaul and the identity of the repairing organisation matter. Ask for the applicable release certificate and any test or inspection report rather than assuming what overhauled includes."
+        ]
+      },
+      {
+        "h2": "Repaired, Serviceable and As-Removed",
+        "paragraphs": [
+          "Repaired items have been restored to serviceable condition through a defined repair rather than a full overhaul. Serviceable generally indicates an item that meets the required functional standard for its intended use, though the supporting documentation can vary. As-removed describes a part taken off an aircraft or engine with no claim of serviceability; it is typically used for core returns, evaluation or repair input.",
+          "These categories can be appropriate for ground support, non-critical applications or when your own shop will perform the next maintenance action. For airworthiness-critical installations, match the condition term to your maintenance manual and quality procedures, and specify the release documentation your organisation accepts."
+        ]
+      },
+      {
+        "h2": "Common Release and Traceability Documents",
+        "paragraphs": [
+          "Documentation requirements vary by part, application and regulating authority. Common requests include a Certificate of Conformance from the supplier, an authorized release certificate where applicable, overhaul or test reports, and traceability records linking the part to manufacturing or maintenance history. Some buyers also require certificates of origin, shelf-life data or preservation statements.",
+          "A Certificate of Conformance confirms that the supplier attests the item meets specified requirements; it is not the same as an airworthiness release certificate. Be precise about which document you need and whether the issuer must be approved for your jurisdiction. If you are unsure, involve your quality or airworthiness team before issuing the RFQ."
+        ]
+      },
+      {
+        "h2": "Writing Documentation Requirements Into Your RFQ",
+        "paragraphs": [
+          "List each required document against the specific part lines. If some documents are mandatory and others are desirable, say so. That lets the sourcing desk propose compliant options quickly and flag where a quoted unit differs from your request.",
+          "Avoid broad phrases such as 'all certifications required' without defining them. Instead, name the document, the issuer expectation and any traceability detail. For multi-line BOMs, use a simple column for required condition and another for documentation so nothing is lost between lines."
+        ],
+        "list": [
+          "Condition required: factory new, new surplus, overhauled, repaired or serviceable",
+          "Specific release document or Certificate of Conformance requirement",
+          "Overhaul, test or inspection reports needed with the unit",
+          "Traceability requirements: back-to-birth, heat lot, serial or batch level",
+          "Shelf-life remaining, preservation or packaging requirements"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-write-an-rfq-for-aircraft-and-turbine-spare-parts",
+    "title": "How to Write an RFQ for Aircraft and Turbine Spare Parts",
+    "description": "A practical RFQ checklist for aviation and turbine spare parts buyers: part numbers, equipment details, quantities, condition, documentation and delivery.",
+    "excerpt": "A well-structured RFQ gets faster, cleaner quotations. This guide breaks down the fields that matter and includes a copy-ready email template for your next request.",
+    "category": "RFQ & Procurement",
+    "publishedAt": "2026-11-14",
+    "updatedAt": "2026-11-14",
+    "readingMinutes": 4,
+    "relatedCategorySlugs": [
+      "aircraft-engine-parts",
+      "turbine-engine-components",
+      "fuel-hydraulic-pumps"
+    ],
+    "sections": [
+      {
+        "h2": "What a Good RFQ Needs to Answer",
+        "paragraphs": [
+          "A request for quotation is a technical and commercial brief, not just a list of numbers. When a sourcing desk receives an RFQ, it needs to answer four questions for every line: what exactly is being requested, how many, what condition and documentation are acceptable, and where and when the item is needed. Missing answers trigger clarification emails and slow the response.",
+          "The good news is that a complete RFQ does not need to be long. A clean table or one-line-per-part format with a short header block can capture everything the desk needs. The key is consistency across lines and putting the most important identifiers first."
+        ]
+      },
+      {
+        "h2": "Part Numbers, Revisions and Equipment Context",
+        "paragraphs": [
+          "Always provide the full manufacturer part number, including dash numbers, modification letters and superseded references where known. Add the equipment make and model, engine or turbine frame, and serial number if the part's applicability depends on effectivity. NSN and CAGE references are useful where available, but they should support the part number rather than replace it.",
+          "If you only have a partial number, a data-plate photo or a description, say so clearly and include the equipment details and a photo reference. A sourcing desk can often research candidates from partial information, but it needs to know the identification is incomplete so it can confirm before quoting."
+        ]
+      },
+      {
+        "h2": "Quantities, Conditions and Documentation",
+        "paragraphs": [
+          "State the required quantity per line and whether the quantity is firm or indicative. If you can accept alternative conditions, list them in order of preference. If only a specific condition is acceptable, say that as well; it avoids offers that cannot be used.",
+          "Documentation is often the biggest cause of rework. Name the release certificate, Certificate of Conformance, overhaul report or traceability record your receiving inspection requires. For consumables and seals, add shelf-life remaining and packaging requirements. If you are unsure what to ask for, involve your quality team before sending the RFQ."
+        ]
+      },
+      {
+        "h2": "Delivery Destination and Timing",
+        "paragraphs": [
+          "Include the delivery city and country, receiving hours if relevant, and whether the shipment must go to a specific warehouse, freight forwarder or airport. For export orders, mention any known Incoterms preference and documentation requirements. For AOG or outage items, flag the target return-to-service or on-site date at the top of the message.",
+          "Separate urgent lines from planned requirements. A desk can sequence verification and sourcing more effectively when it knows which lines are on the critical path and which can be quoted with standard lead times."
+        ]
+      },
+      {
+        "h2": "RFQ Email Template",
+        "paragraphs": [
+          "Use this template as a starting point for email or the structured form on our Request a Quote page:"
+        ],
+        "list": [
+          "Subject: RFQ — [Company] — [Aircraft/Turbine program] — [Target date]",
+          "Company, contact, destination and required delivery date",
+          "Line items: part number, description, equipment model/stage, quantity",
+          "Acceptable condition and any alternates permitted",
+          "Required release documents, traceability or shelf-life requirements",
+          "Urgency level (AOG, outage, routine) and any freight or export notes",
+          "Contact details for technical questions and purchase order follow-up"
+        ]
+      },
+      {
+        "h2": "Reviewing the Quotation",
+        "paragraphs": [
+          "When quotations arrive, check that each line states the offered part number, condition, documentation, quantity, lead time and commercial terms. If a supplier proposes an alternate part number or condition, ask for the difference in writing and route it through your engineering or quality approval process where required.",
+          "Keep the quotation alongside the original RFQ so receiving inspection can verify the delivery against the agreed scope. Over time, a consistent RFQ and quotation structure makes it easier to compare sources, track repeat requirements and reduce the back-and-forth on future purchases."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "fuel-and-hydraulic-pump-sourcing-guide",
+    "title": "Sourcing Fuel and Hydraulic Pumps: What to Specify Beyond the Part Number",
+    "description": "Key technical and documentation details to include when sourcing aircraft and turbine fuel pumps, hydraulic pumps, controls, seals and related components.",
+    "excerpt": "A pump that looks identical may differ in dash number, port configuration, seals or test evidence. Use this checklist to specify fuel and hydraulic pump requirements clearly.",
+    "category": "Fluid Systems",
+    "publishedAt": "2026-10-29",
+    "updatedAt": "2026-10-29",
+    "readingMinutes": 3,
+    "relatedCategorySlugs": [
+      "fuel-hydraulic-pumps",
+      "valves-actuators"
+    ],
+    "sections": [
+      {
+        "h2": "Why Pumps Fail and What Buyers Should Verify",
+        "paragraphs": [
+          "Fuel and hydraulic pumps operate under continuous load, pressure cycling and temperature variation. Common failure modes include seal degradation, internal wear, contamination damage, cavitation and control instability. Before replacing a pump, maintenance teams should confirm whether the fault lies in the pump itself, a downstream restriction, contaminated fluid or a control setting.",
+          "For procurement, that diagnosis matters because it determines whether the repair requires only a seal kit, a complete exchange unit or a modified pump configuration. Include the failure symptom and any troubleshooting findings in the RFQ; our sourcing desk can use that context to confirm the requested part number and identify related components that may also need replacement."
+        ]
+      },
+      {
+        "h2": "Model, Dash Number and Port Configuration",
+        "paragraphs": [
+          "Pump model codes often combine displacement, mounting flange, shaft type, port configuration and control options into a single part number. Provide the full number including dash revisions from the nameplate or illustrated parts catalogue. A base model number alone may point to several variants that are not physically interchangeable.",
+          "If the pump is going onto an existing mounting pad or connecting to existing plumbing, mention any known constraints such as shaft spline, rotation direction, port thread and overall envelope. When comparing a proposed alternate, engineering should verify these details against the installation drawing rather than relying on a supplier's general description."
+        ]
+      },
+      {
+        "h2": "Condition Options and Test Evidence",
+        "paragraphs": [
+          "Pumps may be available as factory new, new surplus, overhauled or repaired units depending on the platform and supply channel. Each option can carry different documentation and remaining-life expectations. State which conditions are acceptable for the specific installation and whether an exchange or core-return arrangement is required.",
+          "Ask for the available evidence with the quoted unit: a Certificate of Conformance, overhaul or test report, pressure and flow test data or traceability records. Not every source will hold every record, so confirm the exact document scope in the written quotation before issuing a purchase order."
+        ]
+      },
+      {
+        "h2": "Seals, Elastomers and Fluid Compatibility",
+        "paragraphs": [
+          "Seal materials must be compatible with the operating fluid and temperature range. The same pump model may be built with different elastomer or seal specifications for different fluids or environments. Share the fluid type, operating temperature and any cleaning or preservation requirements so the desk can verify the correct configuration.",
+          "Seal kits, O-rings and gaskets have shelf-life and storage considerations. If you are ordering consumables alongside a pump, specify remaining shelf-life, packaging and traceability expectations. For hydraulic systems, also list any filters and pressure-control valves that should be replaced at the same maintenance interval."
+        ]
+      },
+      {
+        "h2": "RFQ Checklist for Pump Requirements",
+        "paragraphs": [
+          "Use this checklist to capture the details that most often affect pump sourcing:"
+        ],
+        "list": [
+          "Full pump part number, dash revision and nameplate model code",
+          "Equipment make, model, serial number and system location",
+          "Operating fluid, pressure, temperature and flow requirements",
+          "Rotation direction, mounting flange, shaft and port configuration",
+          "Required condition and acceptable alternates or exchange options",
+          "Documentation: release certificate, conformance certificate, test report or traceability",
+          "Related seals, filters, valves or kits needed for the same task"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mil-spec-wire-harness-sourcing-guide",
+    "title": "Mil-Spec Wire Harness and Interconnect Sourcing: A Buyer's Checklist",
+    "description": "How to specify mil-spec wire harnesses, connectors, contacts and electrical interconnect parts so quotations match the required configuration and documentation.",
+    "excerpt": "Harness assemblies are easy to misquote when pinout, connector keying or wire specification is incomplete. This checklist helps buyers capture the details that matter.",
+    "category": "Electrical & Interconnect",
+    "publishedAt": "2026-10-15",
+    "updatedAt": "2026-10-15",
+    "readingMinutes": 3,
+    "relatedCategorySlugs": [
+      "wire-power-distribution",
+      "avionics-electronics"
+    ],
+    "sections": [
+      {
+        "h2": "Why Harnesses Are Easy to Misquote",
+        "paragraphs": [
+          "A wire harness is a configuration as much as a part number. Two assemblies can share the same connectors and overall length yet differ in pinout, wire gauge, shielding, breakouts, labelling or environmental protection. If the RFQ only includes a short description such as 'engine harness', the sourcing desk has to guess or ask for clarification.",
+          "Even when a part number exists, dash revisions and modification levels can change connector types or wire construction. Start from the drawing or parts catalogue entry, the data-plate label or the removed assembly. Photographs of both connector faces and any identification tags are often the fastest way to confirm the configuration."
+        ]
+      },
+      {
+        "h2": "Pinout, Connector and Wire Specification",
+        "paragraphs": [
+          "Provide the connector shell style, shell size, insert arrangement and contact type, together with the pinout or wire list where available. State wire gauge, insulation material, colour coding, shielding or overbraid, overall length and breakout dimensions. If the harness is used in a high-vibration or high-temperature zone, mention that environment so suitable materials can be verified.",
+          "For individual connectors, contacts and backshells, include the manufacturer part number or military specification number, contact size and plating, keying position and mounting style. Small differences in keying or plating can affect mating compatibility and corrosion resistance."
+        ]
+      },
+      {
+        "h2": "Environmental and Shielding Requirements",
+        "paragraphs": [
+          "Aircraft and turbine electrical systems are exposed to vibration, heat, fluids and electromagnetic interference. Shielding, grounding and jacket materials are not optional details; they affect signal integrity and service life. State whether the assembly requires EMI shielding, environmental sealing, fire-resistant insulation or hazardous-area certification for industrial installations.",
+          "If the harness must route through a specific conduit or bulkhead, include the bend radius and connector clearance constraints. For field repairs, ask whether a repair scheme or splice kit is acceptable or whether a complete replacement assembly is required by your maintenance procedures."
+        ]
+      },
+      {
+        "h2": "Documentation for Harness Assemblies",
+        "paragraphs": [
+          "Buyers commonly request a Certificate of Conformance, continuity and insulation-resistance test records, or traceability to wire and connector lots. For aerospace applications, your quality system may require additional release documentation or approved repair-station records. Specify which records are mandatory in the RFQ.",
+          "Where a custom harness is quoted, ask for the build drawing or configuration sheet to be referenced in the quotation so receiving inspection can check pinouts and labels against the approved definition. Packaging should protect connectors with dust caps and prevent pin damage during transit."
+        ]
+      },
+      {
+        "h2": "What to Include in a Harness RFQ",
+        "paragraphs": [
+          "A complete harness and interconnect request should cover the following essentials:"
+        ],
+        "list": [
+          "Harness or connector part number, revision and equipment/system location",
+          "Connector part numbers, shell size, insert arrangement and contact type",
+          "Wire gauge, insulation, colour code, length, breakouts and labelling",
+          "Shielding, overbraid, environmental sealing and fire-resistance requirements",
+          "Quantity, acceptable condition and exchange or repair options",
+          "Mandatory test records, traceability and packaging requirements",
+          "Need-by date, destination and any AOG or outage flag"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "avionics-and-control-electronics-sourcing-guide",
+    "title": "Avionics and Control Electronics Sourcing: Managing Mod Status and Obsolescence",
+    "description": "A buyer's guide to sourcing avionics line-replaceable units, turbine control cards, power supplies and sensors while managing mod status and legacy support.",
+    "excerpt": "Electronic assemblies are high-value, configurable and often long-lived. Learn how to capture mod status, test evidence and configuration details in your RFQ.",
+    "category": "Avionics & Controls",
+    "publishedAt": "2026-09-30",
+    "updatedAt": "2026-09-30",
+    "readingMinutes": 3,
+    "relatedCategorySlugs": [
+      "avionics-electronics",
+      "instrumentation-sensors",
+      "wire-power-distribution"
+    ],
+    "sections": [
+      {
+        "h2": "The Challenge With Electronic Line Replaceables",
+        "paragraphs": [
+          "Avionics and turbine control electronics are among the most expensive and configuration-sensitive parts in a maintenance inventory. A line-replaceable unit may remain in service for decades while its hardware modifications, software loads and support ecosystem evolve. Buying the wrong mod state can mean an item that powers up on the bench but will not communicate with the aircraft or turbine rack.",
+          "Procurement teams also face obsolescence earlier than with mechanical parts because electronic components and firmware tools change quickly. Building a clear record of what is installed, what is approved and what alternatives exist helps reduce risk when an urgent replacement is needed."
+        ]
+      },
+      {
+        "h2": "Mod Status, Software and Form-Fit-Function",
+        "paragraphs": [
+          "Record the full part number including dash and mod suffix, the current software or firmware version where applicable, and any configuration pinning or strapping. For turbine control cards and vibration monitors, note the rack type, slot and any hardware revision visible on the faceplate or label.",
+          "When a supplier proposes a different mod state or a superseding part number, ask for a written comparison of form, fit and function, including software compatibility and any wiring or rack changes. Your engineering or avionics team should approve the alternate before installation, even if the part is electrically similar."
+        ]
+      },
+      {
+        "h2": "Bench Test and Traceability Evidence",
+        "paragraphs": [
+          "Electronic parts may be quoted as new, overhauled, repaired or serviceable. Ask what test evidence accompanies the unit: a Certificate of Conformance, bench test report, fault log or repair record. Availability varies by unit, so the quotation should state exactly what documentation is included rather than describing a generic policy.",
+          "Inspect serial numbers and labels carefully on receipt, and verify that the delivered mod status matches the purchase order. For high-value units, agree the warranty terms, exchange conditions and return packaging requirements in advance."
+        ]
+      },
+      {
+        "h2": "Legacy Cards, Sensors and Support Packs",
+        "paragraphs": [
+          "Legacy electronics sourcing often involves three routes: finding new-old-stock or surplus units, using an approved repair or exchange service, or qualifying a newer replacement. Each route has trade-offs in lead time, cost, documentation and remaining support life. Discussing these options openly with the sourcing desk helps you choose the route that fits your maintenance plan.",
+          "For sensor systems such as vibration probes and monitors, remember that probes, extension cables and monitors are often calibrated as a set. Include the monitor model and cable length so the replacement is compatible with the existing installation rather than simply matching a probe part number."
+        ]
+      },
+      {
+        "h2": "Electronic Part RFQ Checklist",
+        "paragraphs": [
+          "Capture these details when requesting a quotation for avionics or control electronics:"
+        ],
+        "list": [
+          "Full part number, dash and mod suffix, and serial number if relevant",
+          "Aircraft, engine or turbine rack and slot location",
+          "Current software or firmware version and configuration requirements",
+          "Failure symptom, troubleshooting findings and any removed-unit test data",
+          "Required condition, repair or exchange options and acceptable alternates",
+          "Mandatory test records, release documents and warranty expectations",
+          "AOG, outage or routine status with target delivery date and destination"
+        ]
+      }
+    ]
+  }
+]
