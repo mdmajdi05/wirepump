@@ -103,11 +103,17 @@ export default async function CategoriesPage() {
             All Product Categories
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
-            Browse {siteCategoryCount} sourcing categories across{" "}
-            {siteCategoryGroupCount} platform groups, backed by {brandCount} OEM
-            brand references in {brandGroupCount} brand groups and{" "}
-            {industryCount} industry sectors. Every page supports
-            quotation-based B2B sourcing with brand and part-number filtering.
+            Browse {siteCategoryCount.toLocaleString()} sourcing categories
+            {siteCategoryGroupCount > 1
+              ? ` across ${siteCategoryGroupCount.toLocaleString()} platform groups`
+              : ""}
+            , backed by {brandCount.toLocaleString()} OEM brand references
+            {brandGroupCount > 1
+              ? ` in ${brandGroupCount.toLocaleString()} brand groups`
+              : ""}{" "}
+            and {industryCount.toLocaleString()} industry sectors. Every page
+            supports quotation-based B2B sourcing with brand and part-number
+            filtering.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <QuoteButton className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover">
@@ -155,8 +161,10 @@ export default async function CategoriesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
             <p className="eyebrow text-accent-strong">
-              {categories.length} Category Pages · {siteCategoryGroupCount}{" "}
-              Platform Groups
+              {categories.length.toLocaleString()} Category Pages
+              {siteCategoryGroupCount > 1
+                ? ` · ${siteCategoryGroupCount.toLocaleString()} Platform Groups`
+                : ""}
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
               Explore Categories

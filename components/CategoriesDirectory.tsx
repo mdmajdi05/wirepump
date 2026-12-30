@@ -61,37 +61,41 @@ export default function CategoriesDirectory({
     setPage(1);
   }
 
+  const showGroupFilter = groups.length > 1;
+
   return (
     <div className="space-y-6">
-      {/* Search + Group filter bar */}
+      {/* Search + optional Group filter bar (group filter shown only when multiple groups exist) */}
       <div className="rounded-2xl border border-border/80 bg-white p-4 shadow-soft sm:p-5">
         <div className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-6">
+          <div className={showGroupFilter ? "relative md:col-span-6" : "relative md:col-span-10"}>
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               type="search"
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Search categories, groups, or applications (e.g. turbine, avionics, hydraulic)..."
+              placeholder="Search categories or applications (e.g. turbine, avionics, hydraulic)..."
               className="w-full rounded-xl border border-border bg-surface/60 py-2.5 pr-4 pl-10 text-base text-ink outline-none transition focus:border-primary focus:bg-white sm:text-sm"
               aria-label="Search categories"
             />
           </div>
-          <div className="md:col-span-4">
-            <select
-              value={selectedGroup}
-              onChange={(e) => handleGroupChange(e.target.value)}
-              aria-label="Filter categories by group"
-              className="w-full rounded-xl border border-border bg-surface/60 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:bg-white"
-            >
-              <option value="all">All Groups ({groups.length})</option>
-              {groups.map(([group, count]) => (
-                <option key={group} value={group}>
-                  {group} ({count})
-                </option>
-              ))}
-            </select>
-          </div>
+          {showGroupFilter && (
+            <div className="md:col-span-4">
+              <select
+                value={selectedGroup}
+                onChange={(e) => handleGroupChange(e.target.value)}
+                aria-label="Filter categories by group"
+                className="w-full rounded-xl border border-border bg-surface/60 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:bg-white"
+              >
+                <option value="all">All Groups ({groups.length})</option>
+                {groups.map(([group, count]) => (
+                  <option key={group} value={group}>
+                    {group} ({count})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <div className="md:col-span-2">
             <button
               type="button"
@@ -105,34 +109,36 @@ export default function CategoriesDirectory({
           </div>
         </div>
 
-        {/* Group pills */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => handleGroupChange("all")}
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-              selectedGroup === "all"
-                ? "bg-navy text-white"
-                : "border border-border bg-surface text-ink hover:border-primary/40 hover:text-primary"
-            }`}
-          >
-            All ({categories.length})
-          </button>
-          {groups.map(([group, count]) => (
+        {/* Group pills — only shown when multiple real groups exist */}
+        {showGroupFilter && (
+          <div className="mt-4 flex flex-wrap gap-2">
             <button
-              key={group}
               type="button"
-              onClick={() => handleGroupChange(group)}
+              onClick={() => handleGroupChange("all")}
               className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                selectedGroup === group
+                selectedGroup === "all"
                   ? "bg-navy text-white"
                   : "border border-border bg-surface text-ink hover:border-primary/40 hover:text-primary"
               }`}
             >
-              {group} ({count})
+              All ({categories.length})
             </button>
-          ))}
-        </div>
+            {groups.map(([group, count]) => (
+              <button
+                key={group}
+                type="button"
+                onClick={() => handleGroupChange(group)}
+                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  selectedGroup === group
+                    ? "bg-navy text-white"
+                    : "border border-border bg-surface text-ink hover:border-primary/40 hover:text-primary"
+                }`}
+              >
+                {group} ({count})
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Status */}
