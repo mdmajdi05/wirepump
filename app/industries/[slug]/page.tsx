@@ -9,12 +9,12 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+import { getIndustryBySlugAsync } from "@/lib/catalog-service";
 import {
   getBrandFilterHref,
   getBrandsForIndustry,
   getGuidesForSiteCategories,
   getIndustries,
-  getIndustryBySlug,
   getSiteCategoriesForIndustry,
   getSiteCategoryBySlug,
 } from "@/lib/data";
@@ -27,6 +27,8 @@ import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   return getIndustries().map((i) => ({ slug: i.slug }));
 }
@@ -37,7 +39,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const industry = getIndustryBySlug(slug);
+  const industry = await getIndustryBySlugAsync(slug);
   if (!industry) return {};
 
   return createPageMetadata({
@@ -67,7 +69,7 @@ export default async function IndustryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const industry = getIndustryBySlug(slug);
+  const industry = await getIndustryBySlugAsync(slug);
   if (!industry) notFound();
 
   const faqs = getIndustryFaqs(industry);

@@ -7,18 +7,20 @@ import {
   Mail,
   ShieldCheck,
 } from "lucide-react";
-import { getBrandFilterHref, getBrandGroupSummaries, getBrands } from "@/lib/data";
+import { queryBrandsAsync } from "@/lib/catalog-service";
+import { getBrandFilterHref } from "@/lib/data";
 import { BRANDS_FAQS } from "@/lib/faqs";
 import { buildDirectorySchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import BrandGroupSummary from "@/components/BrandGroupSummary";
 import BrandsDirectory, {
   type BrandDirectoryItem,
 } from "@/components/BrandsDirectory";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Brands & Manufacturers | WirePump Directory",
@@ -63,13 +65,14 @@ const BRAND_SUPPORT_NOTES = [
   },
 ];
 
-export default function BrandsPage() {
-  const brands = getBrands();
-  const brandGroups = getBrandGroupSummaries();
+export default async function BrandsPage() {
+  const { data: initialPage } = await queryBrandsAsync({
+    page: 1,
+    pageSize: 12,
+  });
 
-  const brandDirectoryItems: BrandDirectoryItem[] = [...brands]
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-    .map((brand) => ({
+  const brandDirectoryItems: BrandDirectoryItem[] = initialPage.items.map(
+    (brand) => ({
       id: brand.id,
       name: brand.name,
       slug: brand.slug,
@@ -80,12 +83,16 @@ export default function BrandsPage() {
         `${brand.name} spare parts referenced for B2B quotation sourcing.`,
       aliases: brand.aliases,
       filterHref: getBrandFilterHref(brand),
-    }));
+    })
+  );
 
-  const groupOptions = brandGroups.map((group) => ({
-    group: group.group,
-    brandCount: group.brandCount,
-  }));
+  const initialData = {
+    items: brandDirectoryItems,
+    page: initialPage.page,
+    pageSize: initialPage.pageSize,
+    totalItems: initialPage.totalItems,
+    totalPages: initialPage.totalPages,
+  };
 
   return (
     <>
@@ -168,24 +175,6 @@ export default function BrandsPage() {
         </div>
       </section>
 
-      {/* Brand group summary */}
-      <section className="bg-surface py-12 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-7 max-w-2xl">
-            <p className="eyebrow text-accent-strong">Brand Group Summary</p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              Brand Groups, One Quotation Desk
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Brand references grouped by component family. Explore the leading
-              manufacturers in each group, then jump into a filtered catalog
-              view.
-            </p>
-          </div>
-          <BrandGroupSummary summaries={brandGroups} />
-        </div>
-      </section>
-
       <section className="border-t border-border bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
@@ -198,7 +187,7 @@ export default function BrandsPage() {
               categories, and a direct link to filter the catalog.
             </p>
           </div>
-          <BrandsDirectory brands={brandDirectoryItems} groups={groupOptions} />
+          <BrandsDirectory initialData={initialData} />
         </div>
       </section>
 

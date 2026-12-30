@@ -16,14 +16,13 @@ import {
   Truck,
 } from "lucide-react";
 import {
-  getBlogs,
-  getBrandFilterHref,
-  getBrands,
-  getCatalogCounts,
-  getFeaturedSiteCategories,
-  getFeaturedProducts,
-  getIndustries,
-} from "@/lib/data";
+  getBrandsAsync,
+  getCatalogCountsAsync,
+  getIndustriesAsync,
+  getSiteCategoriesAsync,
+  queryProductsAsync,
+} from "@/lib/catalog-service";
+import { getBlogs, getBrandFilterHref } from "@/lib/data";
 import { HOME_FAQS } from "@/lib/faqs";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -132,23 +131,37 @@ const PROCUREMENT_SCENARIOS = [
   },
 ];
 
-export default function HomePage() {
-  const categories = getFeaturedSiteCategories();
-  const brands = getBrands();
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [
+    { data: allCategories },
+    { data: brands },
+    industries,
+    { data: featuredProductsPage },
+    {
+      siteCategoryCount,
+      siteCategoryGroupCount,
+      brandCount,
+      brandGroupCount,
+      industryCount,
+    },
+  ] = await Promise.all([
+    getSiteCategoriesAsync(),
+    getBrandsAsync(),
+    getIndustriesAsync(),
+    queryProductsAsync({ page: 1, pageSize: 8 }),
+    getCatalogCountsAsync(),
+  ]);
+  const categories = [...allCategories]
+    .sort((a, b) => b.partCount - a.partCount)
+    .slice(0, 8);
   const featuredBrands = [...brands]
     .filter((brand) => brand.name.trim().toLowerCase() !== "various")
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
     .slice(0, 12);
-  const industries = getIndustries();
-  const featuredProducts = getFeaturedProducts(8);
+  const featuredProducts = featuredProductsPage.items;
   const blogs = getBlogs().slice(0, 3);
-  const {
-    siteCategoryCount,
-    siteCategoryGroupCount,
-    brandCount,
-    brandGroupCount,
-    industryCount,
-  } = getCatalogCounts();
 
   const heroStats = [
     { value: String(siteCategoryCount), label: "Sourcing Categories", icon: Boxes },
@@ -159,187 +172,115 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="relative isolate overflow-hidden bg-[#061421] text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(62rem_36rem_at_80%_12%,rgba(22,92,168,0.55),transparent_66%),radial-gradient(34rem_24rem_at_4%_100%,rgba(247,148,29,0.16),transparent_64%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-grid-fade" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
-        <div className="pointer-events-none absolute top-24 -right-24 hidden h-[560px] w-[560px] rotate-12 rounded-[4rem] border border-white/[0.05] lg:block" />
-        <div className="pointer-events-none absolute top-0 left-1/2 h-full w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent" />
+      {/* 1. HERO SECTION — Clean light cool-grey canvas */}
+      <section className="relative border-b border-slate-200 bg-[#f0f2f5] text-slate-900">
+        <div className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
+          {/* Calm header block */}
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-600 sm:text-xs">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
+              <span>Quotation-only B2B desk · Houston, TX</span>
+            </p>
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20 lg:pb-16">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="inline-flex items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.18em] text-accent uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  WP // Global Desk
-                </span>
-                <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-slate-400 uppercase">
-                  Houston, TX · Quotation-Only B2B Supply
-                </span>
-              </div>
+            <h1 className="mt-5 font-display text-[2rem] leading-[1.08] font-medium tracking-[-0.025em] text-navy-deep sm:mt-6 sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
+              Aircraft and gas turbine spares, sourced by quote
+            </h1>
 
-              <h1 className="mt-6 max-w-4xl font-display text-[2.55rem] leading-[1.02] font-bold tracking-tight text-white sm:text-6xl lg:text-[4.05rem]">
-                Precision Aviation,{" "}
-                <span className="text-accent">Turbine</span> &amp;{" "}
-                <span className="text-transparent [-webkit-text-stroke:1.2px_rgba(255,255,255,0.78)]">
-                  Fluid-System
-                </span>{" "}
-                Spare Parts
-              </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
+              WirePump supplies aircraft spare parts, industrial gas turbine
+              components, instrumentation, valves, controls, and rotating
+              equipment worldwide. Send part numbers, NSN, or CAGE codes for
+              written confirmation of condition, paperwork, and lead time.
+            </p>
 
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                WirePump connects maintenance, reliability, and procurement
-                teams with aircraft spare parts, gas turbine hardware,
-                instrumentation, valves, automation controls, electrical
-                components, and rotating equipment — strictly quoted to your
-                exact specification.
-              </p>
-
-              <div className="mt-8 max-w-2xl">
-                <HeroSearch />
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-slate-500 uppercase">
-                  Popular
-                </span>
-                {POPULAR_SEARCHES.map((term) => (
-                  <Link
-                    key={term.query}
-                    href={`/products?q=${encodeURIComponent(term.query)}`}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-medium text-slate-300 transition hover:border-accent/50 hover:bg-accent/10 hover:text-white"
-                  >
-                    {term.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <QuoteButton className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover">
-                  <Mail className="h-4 w-4" />
-                  Email {SITE_CONFIG.email}
-                </QuoteButton>
-                <Link
-                  href="/request-a-quote"
-                  className="group inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-bold text-white backdrop-blur transition duration-200 hover:border-accent/60 hover:bg-white/10"
-                >
-                  Submit RFQ Form
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-                  Written quotation only
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
-                  Condition &amp; paperwork confirmed
-                </span>
-              </div>
-            </div>
-
-            {/* Circular turbine ring visual + overlapping AOG desk card */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none">
-                <div className="relative mx-auto aspect-square w-full max-w-[420px]">
-                  <div className="pointer-events-none absolute inset-0 rounded-full border border-white/10" />
-                  <div className="pointer-events-none absolute inset-[7%] rounded-full border border-dashed border-accent/25" />
-                  <div className="pointer-events-none absolute inset-[14%] rounded-full border border-white/10" />
-                  <div className="pointer-events-none absolute inset-0 rounded-full border-t-2 border-r-2 border-accent/60" />
-
-                  <div className="absolute inset-[16%] overflow-hidden rounded-full border border-white/15 bg-navy-deep shadow-[0_0_90px_-22px_rgba(22,92,168,0.9)]">
-                    <Image
-                      src="/images/hero-turbine.jpg"
-                      alt="Precision aircraft and industrial gas turbine rotor assembly"
-                      fill
-                      preload
-                      sizes="(max-width: 1024px) 70vw, 380px"
-                      className="object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/70 via-transparent to-navy-deep/20" />
-                  </div>
-
-                  <span className="absolute top-[14%] right-0 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-navy-deep/75 px-2.5 py-1.5 text-[9px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:text-[10px]">
-                    <span className="h-1 w-1 rounded-full bg-accent" />
-                    Gas Turbines
-                  </span>
-                  <span className="absolute top-[48%] left-0 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-navy-deep/75 px-2.5 py-1.5 text-[9px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:text-[10px]">
-                    <span className="h-1 w-1 rounded-full bg-accent" />
-                    Aircraft Parts
-                  </span>
-                  <span className="absolute right-[2%] bottom-[22%] inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-navy-deep/75 px-2.5 py-1.5 text-[9px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:text-[10px]">
-                    <span className="h-1 w-1 rounded-full bg-accent" />
-                    Rotating Equipment
-                  </span>
-                </div>
-
-                <div className="relative z-10 mx-auto -mt-8 w-[94%] rounded-2xl border border-white/10 bg-navy-deep/95 p-4 text-white shadow-[0_32px_70px_-26px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      </span>
-                      AOG &amp; Outage Desk
-                    </span>
-                    <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[9px] tracking-[0.18em] text-white/60">
-                      WP // RFQ-01
-                    </span>
-                  </div>
-
-                  <p className="mt-3 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
-                    Priority Routing
-                  </p>
-                  <p className="mt-1.5 text-sm leading-snug font-semibold sm:text-base">
-                    Send part numbers or an outage list. We confirm condition,
-                    paperwork, availability &amp; lead time in writing.
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-4">
-                    <a
-                      href={SITE_CONFIG.phoneHref}
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 font-mono text-xs font-semibold text-white transition hover:border-accent/40 hover:text-accent"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-accent" />
-                      {SITE_CONFIG.phone}
-                    </a>
-                    <QuoteButton
-                      subject="Urgent AOG / Outage RFQ"
-                      className="group inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
-                    >
-                      Open Quick RFQ
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </QuoteButton>
-                  </div>
-                </div>
-              </div>
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:items-center sm:gap-3">
+              <QuoteButton className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-navy-deep transition-colors hover:bg-accent-hover sm:w-auto sm:py-2.5">
+                <Mail className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                Request a quote
+              </QuoteButton>
+              <Link
+                href="/products"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 sm:w-auto sm:py-2.5"
+              >
+                Browse catalog
+                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              </Link>
             </div>
           </div>
 
-          {/* Trust row: sourcing categories, OEM brand references, industries, and quotation-only RFQ */}
-          <div className="relative mt-14 grid grid-cols-2 gap-6 border-t border-white/10 pt-7 sm:grid-cols-4 sm:gap-4">
-            {heroStats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div key={stat.label} className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-accent">
-                    <Icon className="h-4 w-4" />
+          {/* Search bar */}
+          <div className="mx-auto mt-10 max-w-2xl">
+            <HeroSearch variant="light" />
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+              <span>Common searches:</span>
+              {POPULAR_SEARCHES.slice(0, 5).map((term) => (
+                <Link
+                  key={term.query}
+                  href={`/products?q=${encodeURIComponent(term.query)}`}
+                  className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-navy-deep"
+                >
+                  {term.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Raised Desk Panel — quiet chrome, tabular figures, nested radii */}
+          <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-20px_rgba(15,23,42,0.16)]">
+            {/* Window bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#f6f7f9] px-5 py-3">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="ml-2 font-mono text-xs text-slate-500">
+                  wirepump.com/request-a-quote
+                </span>
+              </div>
+              <a
+                href={SITE_CONFIG.phoneHref}
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-navy-deep"
+              >
+                <Phone className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.75} />
+                {SITE_CONFIG.phone}
+              </a>
+            </div>
+
+            {/* 4-Step RFQ Process — hairline gap grid works cleanly at 1/2/4 cols */}
+            <div className="grid grid-cols-1 gap-px border-b border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { step: "1", title: "Submit part number", desc: "Single AOG line or Excel BOM list" },
+                { step: "2", title: "Verify revision", desc: "Dash revision and cross-references" },
+                { step: "3", title: "Confirm paperwork", desc: "Condition and release certificates" },
+                { step: "4", title: "Written quote", desc: "Confirmed lead time and export terms" },
+              ].map((item) => (
+                <div key={item.step} className="bg-white p-4 sm:p-5">
+                  <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
+                    Step {item.step}
                   </span>
-                  <div>
-                    <p className="font-display text-2xl leading-none font-bold text-white">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1.5 text-[11px] font-semibold tracking-wide text-slate-400">
-                      {stat.label}
-                    </p>
-                  </div>
+                  <p className="mt-1.5 font-display text-sm font-medium text-navy-deep">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                    {item.desc}
+                  </p>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+
+            {/* Live Catalog Stats — hairline gap grid works cleanly at 2×2 mobile & 1×4 desktop */}
+            <div className="grid grid-cols-2 gap-px bg-slate-200 sm:grid-cols-4">
+              {heroStats.map((stat) => (
+                <div key={stat.label} className="bg-[#f6f7f9] px-4 py-4 sm:px-5 sm:py-5">
+                  <p className="font-display text-xl leading-none font-medium text-navy-deep tabular-nums sm:text-2xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1.5 text-[11px] text-slate-500 sm:text-xs">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -435,26 +376,44 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {featuredBrands.map((brand) => (
-              <Link
-                key={brand.id}
-                href={getBrandFilterHref(brand)}
-                className="group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-border/80 bg-white px-3 py-6 text-center shadow-soft transition duration-300 hover:-translate-y-1 hover:border-navy hover:bg-navy hover:text-white hover:shadow-card"
-              >
-                <span className="absolute inset-x-6 top-0 h-0.5 origin-left scale-x-0 rounded-full bg-accent transition duration-300 group-hover:scale-x-100" />
-                <span className="text-[10px] font-semibold tracking-[0.14em] text-accent-strong uppercase">
-                  {brand.group}
-                </span>
-                <span className="mt-1 text-sm leading-snug font-bold tracking-tight text-navy transition group-hover:text-white">
-                  {brand.name}
-                </span>
-                <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-muted transition group-hover:text-accent">
-                  View parts
-                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {featuredBrands.map((brand) => {
+              const initials =
+                brand.name
+                  .replace(/[^a-zA-Z0-9\s]/g, " ")
+                  .trim()
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join("")
+                  .toUpperCase() || "WP";
+              return (
+                <Link
+                  key={brand.id}
+                  href={getBrandFilterHref(brand)}
+                  className="group relative flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-3 py-5 text-center shadow-soft transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-navy-deep via-primary to-accent transition-transform duration-300 group-hover:scale-x-100"
+                  />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-[#f6f7f9] font-display text-xs font-semibold tracking-wide text-navy-deep transition-colors group-hover:border-navy-deep group-hover:bg-navy-deep group-hover:text-accent">
+                    {initials}
+                  </span>
+                  <span className="mt-3 line-clamp-1 max-w-full font-display text-[15px] font-semibold tracking-tight text-navy-deep transition-colors group-hover:text-primary">
+                    {brand.name}
+                  </span>
+                  <span className="mt-0.5 line-clamp-1 max-w-full text-[11px] text-slate-500">
+                    {brand.group}
+                  </span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary transition-colors group-hover:text-navy-deep">
+                    View parts
+                    <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

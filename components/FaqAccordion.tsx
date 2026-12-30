@@ -40,42 +40,57 @@ export default function FaqAccordion({
         )}
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
+          const panelId = `faq-panel-${idx}`;
+          const triggerId = `faq-trigger-${idx}`;
           return (
             <div
               key={item.question}
-              className={`overflow-hidden rounded-xl border bg-white transition duration-200 ${
+              className={`overflow-hidden rounded-xl border bg-white transition-colors ${
                 isOpen
-                  ? "border-primary/30 shadow-card"
-                  : "border-border/80 shadow-soft hover:border-primary/25"
+                  ? "border-slate-300"
+                  : "border-slate-200 hover:border-slate-300"
               }`}
             >
               <button
+                id={triggerId}
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-surface/60 sm:px-6 sm:py-[18px]"
+                aria-controls={panelId}
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary sm:px-6"
               >
-                <span className="text-sm font-semibold text-navy sm:text-[15px]">
+                <span className="text-sm font-medium text-navy-deep sm:text-[15px]">
                   {item.question}
                 </span>
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition duration-200 ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                     isOpen
-                      ? "rotate-180 bg-primary text-white"
-                      : "bg-surface text-primary"
+                      ? "rotate-180 border-navy-deep bg-navy-deep text-white"
+                      : "border-slate-200 bg-[#f6f7f9] text-slate-600"
                   }`}
                 >
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronDown className="h-4 w-4" strokeWidth={1.75} />
                 </span>
               </button>
-              {isOpen && (
-                <div className="border-t border-border/60 bg-surface/50 px-5 py-4 text-sm leading-relaxed text-ink sm:px-6">
-                  {item.answer}
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ${
+                  isOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="border-t border-slate-200 bg-[#f8f9fb] px-5 py-4 text-sm leading-relaxed text-slate-700 sm:px-6">
+                    {item.answer}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}

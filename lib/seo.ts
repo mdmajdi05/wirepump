@@ -19,11 +19,14 @@ export function truncateMeta(value: string, maxLength = 155): string {
   return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(/[,.;:\s-]+$/, "")}…`;
 }
 
+const ORG_ID = `${SITE_CONFIG.url}/#organization`;
+const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
+
 export function createPageMetadata({
   title,
   description,
   path,
-  ogImage = "/images/hero-turbine.jpg",
+  ogImage = "/images/hero-aviation-light.jpg",
   noIndex = false,
   keywords,
 }: MetaParams): Metadata {
@@ -75,16 +78,25 @@ export function createPageMetadata({
 }
 
 export function buildOrganizationSchema() {
+  const sameAs = Object.values(SITE_CONFIG.social)
+    .map((u) => u.trim())
+    .filter((u) => u.startsWith("https://") && u !== "https://www.linkedin.com");
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/images/wirepump-logo.png`,
-    description: SITE_CONFIG.description,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_CONFIG.url}/images/wirepump-logo.png`,
+    },
+    description: SITE_CONFIG.canonicalDefinition,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phone,
+    ...(sameAs.length > 0 ? { sameAs } : {}),
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Worldwide",
@@ -132,19 +144,13 @@ export function buildWebsiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: SITE_CONFIG.name,
-    description: SITE_CONFIG.description,
+    description: SITE_CONFIG.canonicalDefinition,
     url: SITE_CONFIG.url,
     inLanguage: "en-US",
     publisher: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_CONFIG.url}/products?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
+      "@id": ORG_ID,
     },
   };
 }
@@ -185,6 +191,7 @@ export function buildProductSchema(product: Product, categoryName?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${SITE_CONFIG.url}/products/${product.slug}#product`,
     name: `${product.partNumber} - ${product.displayTitle}`,
     sku: product.partNumber,
     mpn: product.partNumber,
@@ -234,9 +241,7 @@ export function buildDirectorySchema({
     url,
     inLanguage: "en-US",
     isPartOf: {
-      "@type": "WebSite",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      "@id": WEBSITE_ID,
     },
     mainEntity: {
       "@type": "ItemList",
@@ -265,9 +270,7 @@ export function buildCollectionSchema(
     url: `${SITE_CONFIG.url}/categories/${category.slug}`,
     inLanguage: "en-US",
     isPartOf: {
-      "@type": "WebSite",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      "@id": WEBSITE_ID,
     },
     mainEntity: {
       "@type": "ItemList",
@@ -286,24 +289,20 @@ export function buildBlogPostingSchema(post: BlogPost) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${SITE_CONFIG.url}/blog/${post.slug}#article`,
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: "en-US",
+    isPartOf: {
+      "@id": WEBSITE_ID,
+    },
     author: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      "@id": ORG_ID,
     },
     publisher: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_CONFIG.url}/images/wirepump-logo.png`,
-      },
+      "@id": ORG_ID,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -321,34 +320,7 @@ export function buildContactPageSchema() {
     inLanguage: "en-US",
     description: `Contact ${SITE_CONFIG.name} in Houston, Texas for B2B aviation and turbine spare parts quotations.`,
     mainEntity: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      email: SITE_CONFIG.email,
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          contactType: "sales",
-          email: SITE_CONFIG.email,
-          telephone: SITE_CONFIG.phone,
-          availableLanguage: ["English"],
-        },
-        {
-          "@type": "ContactPoint",
-          contactType: "customer service",
-          email: SITE_CONFIG.contactEmail,
-          telephone: SITE_CONFIG.phone,
-          availableLanguage: ["English"],
-        },
-      ],
-      telephone: SITE_CONFIG.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: SITE_CONFIG.address.street,
-        addressLocality: SITE_CONFIG.address.city,
-        addressRegion: SITE_CONFIG.address.state,
-        postalCode: SITE_CONFIG.address.postalCode,
-        addressCountry: SITE_CONFIG.address.countryCode,
-      },
+      "@id": ORG_ID,
     },
   };
 }

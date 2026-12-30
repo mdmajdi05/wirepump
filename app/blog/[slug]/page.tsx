@@ -15,6 +15,11 @@ import { getBlogBySlug, getBlogs, getSiteCategories } from "@/lib/data";
 import { BLOG_FAQS } from "@/lib/faqs";
 import { buildBlogPostingSchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  BlogActionBar,
+  ReadingProgressBar,
+  StickyToc,
+} from "@/components/BlogArticleEnhancements";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
@@ -76,52 +81,61 @@ export default async function BlogPostPage({
     .slice(0, 3);
 
   const sectionIds = post.sections.map((s) => slugifyHeading(s.h2));
+  const tocSections = post.sections.map((s, idx) => ({
+    id: sectionIds[idx],
+    label: s.h2,
+  }));
 
   return (
     <>
+      <ReadingProgressBar />
       <JsonLd data={buildBlogPostingSchema(post)} />
 
-      <section className="page-hero py-12 text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="relative isolate overflow-hidden border-b border-sky-100 bg-gradient-to-br from-[#f8fbff] via-[#eef6ff] to-[#fff8ef] py-12 text-navy-deep">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-200/45 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-amber-200/40 blur-3xl" />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
-            dark
             items={[
               { name: "Home", path: "/" },
               { name: "Blog", path: "/blog" },
               { name: post.category, path: `/blog/${post.slug}` },
             ]}
           />
-          <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-300">
-            <span className="rounded-full bg-accent/20 px-2.5 py-1 text-[10px] font-bold tracking-wider text-accent uppercase">
+          <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <span className="rounded-full border border-sky-200 bg-white px-3 py-1 text-[10px] font-bold tracking-wider text-primary uppercase shadow-sm">
               {post.category}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5 text-accent" />
+              <CalendarDays className="h-3.5 w-3.5 text-primary" />
               Updated {post.updatedAt}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-accent" />
+              <Clock className="h-3.5 w-3.5 text-amber-600" />
               {post.readingMinutes} min read
             </span>
           </div>
-          <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 sm:text-4xl">
             {post.title}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-300">
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
             {post.excerpt}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300">
-            <span className="inline-flex items-center gap-1.5">
-              <PenLine className="h-3.5 w-3.5 text-accent" />
-              WirePump Sourcing Desk · Houston, TX
-            </span>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="inline-flex items-center gap-1.5 transition hover:text-accent"
-            >
-              <Mail className="h-3.5 w-3.5 text-accent" />
-              <span className="font-mono">{SITE_CONFIG.email}</span>
-            </a>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-sky-200/70 pt-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <PenLine className="h-3.5 w-3.5 text-primary" />
+                WirePump Sourcing Desk · Houston, TX
+              </span>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="inline-flex items-center gap-1.5 font-mono font-semibold text-primary transition hover:text-amber-600"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                {SITE_CONFIG.email}
+              </a>
+            </div>
+            <BlogActionBar slug={post.slug} />
           </div>
         </div>
       </section>
@@ -293,6 +307,8 @@ export default async function BlogPostPage({
 
           {/* Sidebar */}
           <aside className="space-y-5 lg:col-span-4">
+            <div className="space-y-5 lg:sticky lg:top-24">
+              <StickyToc sections={tocSections} />
             {relatedCategories.length > 0 && (
               <div className="rounded-2xl border border-border/80 bg-white p-5 shadow-soft">
                 <h2 className="text-[11px] font-bold tracking-[0.16em] text-accent-strong uppercase">
@@ -415,6 +431,7 @@ export default async function BlogPostPage({
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to All Guides
             </Link>
+            </div>
           </aside>
         </div>
       </article>

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,11 +11,13 @@ import {
   Inbox,
 } from "lucide-react";
 import {
+  getSiteCategoryBySlugAsync,
+  queryProductsAsync,
+} from "@/lib/catalog-service";
+import {
   getGuidesForSiteCategories,
   getRelatedSiteCategories,
   getSiteCategories,
-  getSiteCategoryBySlug,
-  queryProducts,
 } from "@/lib/data";
 import { getCategoryFaqs } from "@/lib/faqs";
 import {
@@ -27,9 +28,12 @@ import {
 import { SITE_CONFIG } from "@/lib/site-config";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CatalogBrowser from "@/components/CatalogBrowser";
+import CategoryIcon from "@/components/CategoryIcon";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
+
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   return getSiteCategories().map((c) => ({ slug: c.slug }));
@@ -41,16 +45,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const category = getSiteCategoryBySlug(slug);
+  const category = await getSiteCategoryBySlugAsync(slug);
   if (!category) return {};
 
   return createPageMetadata({
     title: `${category.name} | B2B Spare Parts`,
     description: truncateMeta(category.description),
     path: `/categories/${category.slug}`,
-    ogImage: category.image.endsWith(".svg")
-      ? "/images/hero-turbine.jpg"
-      : category.image,
+    ogImage: "/images/hero-aviation-light.jpg",
     keywords: [
       category.name,
       `${category.name} supplier`,
@@ -75,10 +77,14 @@ export default async function CategoryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const category = getSiteCategoryBySlug(slug);
+  const category = await getSiteCategoryBySlugAsync(slug);
   if (!category) notFound();
 
-  const initialData = queryProducts({ category: slug, page: 1, pageSize: 12 });
+  const { data: initialData } = await queryProductsAsync({
+    category: slug,
+    page: 1,
+    pageSize: 12,
+  });
   const faqs = getCategoryFaqs(category);
   const relatedCategories = getRelatedSiteCategories(slug, 4);
   const relatedGuides = getGuidesForSiteCategories([slug], 3);
@@ -87,8 +93,6 @@ export default async function CategoryDetailPage({
     name: `${p.partNumber} - ${p.displayTitle}`,
     url: `${SITE_CONFIG.url}/products/${p.slug}`,
   }));
-
-  const isSvg = category.image.endsWith(".svg");
 
   return (
     <>
@@ -146,16 +150,20 @@ export default async function CategoryDetailPage({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-navy-deep shadow-2xl">
-              <Image
-                src={category.image}
-                alt={`${category.name} visual reference`}
-                fill
-                preload
-                unoptimized={isSvg}
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] p-10 text-center backdrop-blur-sm">
+              <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-accent">
+                <CategoryIcon
+                  categoryOrIcon={`${category.icon || ""} ${category.name} ${category.slug}`}
+                  className="h-12 w-12"
+                  strokeWidth={1.5}
+                />
+              </div>
+              <div className="mt-6 w-full border-t border-white/10 pt-5">
+                <p className="text-xs text-slate-300">{category.group}</p>
+                <p className="mt-1 font-display text-lg font-medium text-white">
+                  {category.name}
+                </p>
+              </div>
             </div>
           </div>
         </div>

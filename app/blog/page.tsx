@@ -1,9 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
-  CalendarDays,
-  Clock,
   FileCheck2,
   Lightbulb,
   ShieldCheck,
@@ -12,6 +9,7 @@ import { getBlogs, getSiteCategories } from "@/lib/data";
 import { BLOG_FAQS } from "@/lib/faqs";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
+import BlogDirectory from "@/components/BlogDirectory";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
 import QuoteButton from "@/components/QuoteButton";
@@ -46,25 +44,24 @@ export default function BlogIndexPage() {
     b.publishedAt.localeCompare(a.publishedAt)
   );
   const categories = getSiteCategories();
-  const featured = posts[0];
-  const rest = posts.slice(1);
 
   return (
     <>
-      <section className="page-hero py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative isolate overflow-hidden border-b border-sky-100 bg-gradient-to-br from-[#f8fbff] via-[#eef6ff] to-[#fff8ef] py-14 text-navy-deep">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-200/45 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-amber-200/40 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
-            dark
             items={[
               { name: "Home", path: "/" },
               { name: "Blog", path: "/blog" },
             ]}
           />
-          <p className="eyebrow text-accent">WirePump Knowledge Desk</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="eyebrow text-primary">WirePump Knowledge Desk</p>
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Blog &amp; Procurement Guides
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
             Practical technical notes written for aviation, turbine, and
             fluid-system buyers preparing RFQs, verifying documentation, and
             planning maintenance outages. {posts.length} in-depth guides and
@@ -73,14 +70,14 @@ export default function BlogIndexPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/request-a-quote"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-2.5 text-xs font-bold text-white shadow-[0_10px_22px_-10px_rgba(245,158,11,0.75)] transition duration-200 hover:-translate-y-0.5 hover:from-amber-400 hover:to-orange-400"
             >
               Ready to Quote a Part?
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/faq"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.06] px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/10"
+              className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-5 py-2.5 text-xs font-semibold text-navy shadow-sm transition hover:border-primary hover:text-primary"
             >
               Browse the FAQ
             </Link>
@@ -97,9 +94,9 @@ export default function BlogIndexPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-border/80 bg-surface/60 p-5 transition duration-300 hover:border-primary/30 hover:bg-white hover:shadow-soft"
+                  className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50/70 to-white p-5 transition duration-300 hover:border-primary/30 hover:shadow-soft"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-accent">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-primary">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h2 className="mt-4 text-base font-bold text-navy">
@@ -117,110 +114,7 @@ export default function BlogIndexPage() {
 
       <section className="bg-surface py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Featured latest guide */}
-          {featured && (
-            <article className="group mb-10 overflow-hidden rounded-3xl border border-border/80 bg-white shadow-soft transition duration-300 hover:border-primary/30 hover:shadow-card">
-              <div className="grid lg:grid-cols-12">
-                <div className="relative overflow-hidden bg-gradient-to-br from-navy-deep via-navy to-primary/80 p-7 text-white lg:col-span-5 lg:p-9">
-                  <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40" />
-                  <div className="pointer-events-none absolute -top-16 -right-12 h-44 w-44 rounded-full border border-white/10" />
-                  <div className="relative">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
-                      <BookOpen className="h-3 w-3" />
-                      Latest Guide
-                    </span>
-                    <p className="mt-5 font-mono text-xs text-slate-300">
-                      {featured.category}
-                    </p>
-                    <h2 className="mt-2 text-2xl leading-tight font-bold tracking-tight text-white lg:text-[1.7rem]">
-                      <Link href={`/blog/${featured.slug}`} className="hover:text-accent">
-                        {featured.title}
-                      </Link>
-                    </h2>
-                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
-                      <span className="inline-flex items-center gap-1.5">
-                        <CalendarDays className="h-3.5 w-3.5 text-accent" />
-                        {featured.publishedAt}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-accent" />
-                        {featured.readingMinutes} min read
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-col p-7 lg:col-span-7 lg:p-9">
-                  <p className="text-sm leading-relaxed text-ink">
-                    {featured.excerpt}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {featured.description}
-                  </p>
-                  <ul className="mt-5 space-y-2">
-                    {featured.sections.slice(0, 3).map((section) => (
-                      <li
-                        key={section.h2}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-muted"
-                      >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        {section.h2}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={`/blog/${featured.slug}`}
-                    className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-primary"
-                  >
-                    Read the Full Guide
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          )}
-
-          <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="eyebrow text-accent-strong">All Articles</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy">
-                Sourcing Guides &amp; Technical Notes
-              </h2>
-            </div>
-            <span className="text-xs text-muted">
-              Showing {posts.length} guides · newest first
-            </span>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {rest.map((post) => (
-              <article
-                key={post.slug}
-                className="group flex flex-col rounded-2xl border border-border/80 bg-white p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-card"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                  <span className="rounded-full bg-primary/[0.08] px-2.5 py-1 text-[10px] font-bold tracking-wider text-primary uppercase">
-                    {post.category}
-                  </span>
-                  <span>
-                    Published {post.publishedAt} · {post.readingMinutes} min read
-                  </span>
-                </div>
-                <h2 className="mt-4 text-xl leading-snug font-bold text-navy hover:text-primary">
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                </h2>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
-                  {post.excerpt}
-                </p>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition group-hover:text-accent-strong"
-                >
-                  Read Full Guide
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
+          <BlogDirectory posts={posts} />
 
           {/* Browse by category */}
           <div className="mt-10 rounded-2xl border border-border/80 bg-white p-6 shadow-soft">

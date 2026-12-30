@@ -57,6 +57,7 @@ export interface ProductIndexItem {
   condition: string;
   shard: string;
   updatedAt: string;
+  tags?: string[];
   siteCategorySlug?: string;
   siteCategoryName?: string;
 }

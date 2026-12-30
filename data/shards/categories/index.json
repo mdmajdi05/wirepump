@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T14:21:00.577Z",
+  "generatedAt": "2026-12-30T06:26:56.316Z",
   "fsgCategories": [
     {
       "file": "fsg-categories-000.json",
-      "count": 9
+      "count": 4
     }
   ],
   "industries": [
@@ -15,7 +15,7 @@
   "productCategories": [
     {
       "file": "product-categories-000.json",
-      "count": 10
+      "count": 8
     }
   ],
   "partCategories": [
@@ -26,25 +26,23 @@
   ],
   "slugMaps": {
     "industries": {
-      "power-generation": "industries-000.json",
-      "oil-and-gas": "industries-000.json",
-      "marine-and-offshore": "industries-000.json",
-      "commercial-aviation-mro": "industries-000.json",
-      "helicopter-and-rotorcraft": "industries-000.json",
-      "business-and-general-aviation": "industries-000.json",
       "government-and-defense-supply": "industries-000.json",
-      "industrial-mechanical-drive": "industries-000.json"
+      "industrial-mechanical-drive": "industries-000.json",
+      "helicopter-and-rotorcraft": "industries-000.json",
+      "power-generation": "industries-000.json",
+      "commercial-aviation-mro": "industries-000.json",
+      "marine-and-offshore": "industries-000.json",
+      "oil-and-gas": "industries-000.json",
+      "business-and-general-aviation": "industries-000.json"
     },
     "productCategories": {
-      "hot-stock": "product-categories-000.json",
-      "turbine-engine-components": "product-categories-000.json",
-      "aircraft-spare-parts": "product-categories-000.json",
-      "fuel-system-components": "product-categories-000.json",
-      "hydraulic-components": "product-categories-000.json",
-      "electrical-components": "product-categories-000.json",
       "avionics-components": "product-categories-000.json",
+      "aircraft-consumables": "product-categories-000.json",
       "engine-accessories": "product-categories-000.json",
-      "aircraft-consumables": "product-categories-000.json"
+      "aircraft-spare-parts": "product-categories-000.json",
+      "turbine-engine-components": "product-categories-000.json",
+      "hydraulic-components": "product-categories-000.json",
+      "electrical-components": "product-categories-000.json"
     },
     "partCategories": {
       "general-electric": "part-categories-000.json",

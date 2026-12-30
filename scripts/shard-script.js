@@ -184,6 +184,7 @@ function processProducts() {
         cage: p.cage || "",
         fsg: p.fsg || "",
         condition: p.condition || "Confirm on RFQ",
+        tags: Array.isArray(p.tags) ? p.tags : [],
         shard: shardName,
         updatedAt: p.updatedAt || p.createdAt || nowIso,
       });

@@ -13,9 +13,9 @@ import {
   PackageCheck,
   ShieldCheck,
 } from "lucide-react";
+import { getProductBySlugAsync } from "@/lib/catalog-service";
 import {
   getAllProductSlugsForStatic,
-  getProductBySlug,
   getRelatedProducts,
   getSiteCategoryForProduct,
 } from "@/lib/data";
@@ -74,6 +74,8 @@ const DOCUMENT_REQUESTS = [
   "Preservation & shelf-life statements",
 ];
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   return getAllProductSlugsForStatic(64).map((slug) => ({ slug }));
 }
@@ -84,7 +86,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const { product } = await getProductBySlugAsync(slug);
   if (!product) return {};
 
   return createPageMetadata({
@@ -100,7 +102,7 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const { product } = await getProductBySlugAsync(slug);
   if (!product) notFound();
 
   const category = getSiteCategoryForProduct(product);

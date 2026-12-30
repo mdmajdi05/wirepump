@@ -5,7 +5,7 @@ import {
   FileCheck2,
   Globe2,
 } from "lucide-react";
-import { getIndustries } from "@/lib/data";
+import { getIndustriesAsync } from "@/lib/catalog-service";
 import { INDUSTRIES_FAQS } from "@/lib/faqs";
 import { buildDirectorySchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -14,6 +14,8 @@ import CategoryIcon from "@/components/CategoryIcon";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Industries We Serve | Aviation & Energy Supply",
@@ -40,8 +42,8 @@ const SECTOR_PRIORITIES = [
   },
 ];
 
-export default function IndustriesPage() {
-  const industries = getIndustries();
+export default async function IndustriesPage() {
+  const industries = await getIndustriesAsync();
 
   return (
     <>

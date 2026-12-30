@@ -14,13 +14,15 @@ import {
   ShieldCheck,
   XCircle,
 } from "lucide-react";
-import { getCatalogCounts } from "@/lib/data";
+import { getCatalogCountsAsync } from "@/lib/catalog-service";
 import { ABOUT_FAQS } from "@/lib/faqs";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
 import QuoteButton from "@/components/QuoteButton";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "About WirePump | Aviation & Turbine Parts Supply",
@@ -96,9 +98,9 @@ const WE_DONT = [
   "Guarantee stock or delivery dates before supply is verified.",
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
   const { siteCategoryCount, brandCount, brandGroupCount, industryCount } =
-    getCatalogCounts();
+    await getCatalogCountsAsync();
 
   const stats = [
     { value: String(siteCategoryCount), label: "Sourcing Categories", icon: Boxes },

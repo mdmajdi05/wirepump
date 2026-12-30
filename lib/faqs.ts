@@ -71,7 +71,7 @@ export const CATEGORIES_FAQS: FaqItem[] = [
   {
     question: "How are spare parts organized inside WirePump categories?",
     answer:
-      "Parts are organized into 146 sourcing categories across 13 platform groups — covering turbine parts, aircraft spare parts, instrumentation, valves and actuators, mechanical power transmission, electrical and motors, automation controls, seals and filters, and aviation test equipment. Brand references add another layer with 703 brands grouped into 7 brand families, while FSG/FSC codes support federal catalog orientation.",
+      "Parts are organized into sourcing categories across platform groups — covering turbine parts, aircraft spare parts, instrumentation, valves and actuators, mechanical power transmission, electrical and motors, automation controls, seals and filters, and aviation test equipment. Brand references and FSG/FSC codes provide additional filtering and federal catalog orientation.",
   },
   {
     question: "Can I filter catalog parts by both category and brand?",
@@ -81,7 +81,7 @@ export const CATEGORIES_FAQS: FaqItem[] = [
   {
     question: "What if the category I need is not listed on the overview page?",
     answer:
-      "Send your part number, drawing reference, or equipment description directly to sales@wirepump.com. Our sourcing desk handles cross-category aviation and industrial turbine inquiries beyond the 146 category pages.",
+      "Send your part number, drawing reference, or equipment description directly to sales@wirepump.com. Our sourcing desk handles cross-category aviation and industrial turbine inquiries beyond the listed category pages.",
   },
   {
     question: "Are product photos shown inside every category?",
@@ -144,11 +144,6 @@ export const PRODUCTS_FAQS: FaqItem[] = [
 ];
 
 export const BRANDS_FAQS: FaqItem[] = [
-  {
-    question: "Which turbine and aviation brands are supported for RFQ sourcing?",
-    answer:
-      "WirePump references 703 brands organized into seven brand groups: Turbines & Power Generation (GE, Pratt & Whitney, Siemens), Aircraft Parts (Kapco Valtec, Sullins, Textron), Rotating Equipment (Flender, Milton Roy, Atlas Copco), Instrumentation & Monitoring (Honeywell, AMETEK, Bently Nevada), Automation & Controls (ABB, Woodward, Allen-Bradley), Valves & Flow Control (Swagelok, Metso), and Electrical & Motors (Chint, Baldor).",
-  },
   {
     question: "Does listing a brand imply WirePump is an OEM-authorized dealer?",
     answer:

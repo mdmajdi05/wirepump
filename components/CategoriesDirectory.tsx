@@ -73,7 +73,7 @@ export default function CategoriesDirectory({
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="Search categories, groups, or applications (e.g. turbine, avionics, hydraulic)..."
-              className="w-full rounded-xl border border-border bg-surface/60 py-2.5 pr-4 pl-10 text-sm text-ink outline-none transition focus:border-primary focus:bg-white"
+              className="w-full rounded-xl border border-border bg-surface/60 py-2.5 pr-4 pl-10 text-base text-ink outline-none transition focus:border-primary focus:bg-white sm:text-sm"
               aria-label="Search categories"
             />
           </div>

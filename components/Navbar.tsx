@@ -13,6 +13,7 @@ import {
   Cog,
   FileText,
   Flame,
+  HelpCircle,
   Inbox,
   Layers,
   Mail,
@@ -23,7 +24,6 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   X,
   Zap,
 } from "lucide-react";
@@ -69,22 +69,13 @@ const PRODUCT_CATEGORY_LINKS = [
   },
 ];
 
-const PRODUCT_PLATFORM_LINKS = [
-  { label: "LM2500 Gas Turbine", href: "/categories/lm2500" },
-  { label: "LM6000 Gas Turbine", href: "/categories/lm6000" },
-  { label: "GE Frame 7EA", href: "/categories/ge-frame-7ea" },
-  { label: "Siemens SGT", href: "/categories/siemens" },
-  { label: "PT6A Turboprop", href: "/categories/pt6a" },
-  { label: "CFM56 Turbofan", href: "/categories/cfm56" },
-];
-
 const PRODUCT_QUICK_LINKS = [
-  { label: "Search Full Catalog", href: "/products", icon: Search },
-  { label: "Request a Quote", href: "/request-a-quote", icon: FileText },
-  { label: "Brands Directory", href: "/brands", icon: Boxes },
-  { label: "All Categories", href: "/categories", icon: Layers },
-  { label: "Quality & Documentation", href: "/quality-compliance", icon: ShieldCheck },
-  { label: "Procurement FAQ", href: "/faq", icon: Sparkles },
+  { label: "Search catalog", href: "/products", description: "Filter by PN, NSN, or brand", icon: Search },
+  { label: "All categories", href: "/categories", description: "Browse sourcing families", icon: Layers },
+  { label: "Brands directory", href: "/brands", description: "OEM manufacturer references", icon: Boxes },
+  { label: "Quality & docs", href: "/quality-compliance", description: "Condition & release certs", icon: ShieldCheck },
+  { label: "Request a quote", href: "/request-a-quote", description: "Single line or Excel BOM", icon: FileText },
+  { label: "Procurement FAQ", href: "/faq", description: "Common sourcing answers", icon: HelpCircle },
 ];
 
 function ProductsBannerMenu({
@@ -98,63 +89,51 @@ function ProductsBannerMenu({
   return (
     <div
       id={id}
-      className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-[0_34px_80px_-28px_rgba(6,22,40,0.55)]"
+      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.22)]"
     >
       <div className="grid grid-cols-12">
-        {/* Visual banner panel */}
-        <div className="relative col-span-4 isolate overflow-hidden bg-navy-deep p-5 text-white">
-          <Image
-            src="/images/hero-turbine.jpg"
-            alt=""
-            fill
-            sizes="320px"
-            className="object-cover object-center opacity-25"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-navy-deep via-navy-deep/95 to-primary/60" />
-          <div className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -top-6 -right-6 h-24 w-24 rounded-full border border-accent/25" />
-          <div className="pointer-events-none absolute inset-0 bg-grid-fade opacity-60" />
-
-          <div className="relative flex h-full flex-col">
-            <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-[0.16em] text-accent uppercase backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Quotation-Only Catalog
+        {/* Clean light-grey intro panel */}
+        <div className="col-span-4 flex flex-col justify-between border-r border-slate-200 bg-[#f6f7f9] p-6">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              Quotation-only B2B
             </p>
-            <h3 className="mt-3 font-display text-lg leading-tight font-bold tracking-tight">
-              Find the right part by number, NSN or OEM brand.
+            <h3 className="mt-4 font-display text-xl leading-snug font-medium tracking-tight text-navy-deep">
+              Find parts by number, NSN, or brand
             </h3>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
-              Search thousands of indexed references or send a BOM for a
-              written B2B quotation.
+            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              Search indexed references or send your BOM list to receive a
+              formal written quotation.
             </p>
-            <div className="mt-auto space-y-2 pt-5">
-              <Link
-                href="/products"
-                onClick={onNavigate}
-                className="group flex items-center justify-between rounded-xl bg-accent px-3.5 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition hover:bg-accent-hover"
-              >
-                Browse Full Catalog
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/request-a-quote"
-                onClick={onNavigate}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.06] px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur transition hover:border-accent/60 hover:bg-white/10"
-              >
-                Submit an RFQ
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+          </div>
+          <div className="mt-6 space-y-2">
+            <Link
+              href="/products"
+              onClick={onNavigate}
+              className="flex items-center justify-between rounded-lg bg-accent px-3.5 py-2.5 text-xs font-medium text-navy-deep transition-colors hover:bg-accent-hover"
+            >
+              Browse full catalog
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </Link>
+            <Link
+              href="/request-a-quote"
+              onClick={onNavigate}
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50"
+            >
+              Submit an RFQ
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </Link>
           </div>
         </div>
 
-        {/* Links area */}
-        <div className="col-span-8 grid gap-5 p-5 sm:grid-cols-2">
+        {/* Clean 2-column links area (no hardcoded platform list) */}
+        <div className="col-span-8 grid grid-cols-2 gap-6 p-6">
           <div>
-            <p className="text-[10px] font-bold tracking-[0.16em] text-muted uppercase">
-              Shop by Component Family
+            <p className="text-xs font-medium text-slate-500">
+              Component families
             </p>
-            <div className="mt-2.5 grid gap-1">
+            <div className="mt-3 grid gap-1">
               {PRODUCT_CATEGORY_LINKS.map((link) => {
                 const Icon = link.icon;
                 return (
@@ -162,16 +141,16 @@ function ProductsBannerMenu({
                     key={link.href}
                     href={link.href}
                     onClick={onNavigate}
-                    className="group flex items-start gap-2.5 rounded-xl px-2 py-1.5 transition hover:bg-surface"
+                    className="group flex items-start gap-3 rounded-lg p-2 transition-colors hover:bg-[#f4f5f7]"
                   >
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/[0.08] text-primary transition group-hover:bg-navy group-hover:text-accent">
-                      <Icon className="h-3.5 w-3.5" />
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                      <Icon className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[12px] leading-tight font-bold text-navy transition group-hover:text-primary">
+                      <span className="block text-[13px] leading-tight font-medium text-navy-deep transition-colors group-hover:text-primary">
                         {link.label}
                       </span>
-                      <span className="mt-0.5 block truncate text-[10px] text-muted">
+                      <span className="mt-0.5 block truncate text-[11px] text-slate-500">
                         {link.description}
                       </span>
                     </span>
@@ -181,64 +160,51 @@ function ProductsBannerMenu({
             </div>
           </div>
 
-          <div className="space-y-5">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.16em] text-muted uppercase">
-                Turbine &amp; Aircraft Platforms
-              </p>
-              <ul className="mt-2.5 grid gap-0.5">
-                {PRODUCT_PLATFORM_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={onNavigate}
-                      className="group flex items-center justify-between rounded-lg px-2 py-1.5 text-[12px] font-semibold text-ink transition hover:bg-surface hover:text-primary"
-                    >
-                      {link.label}
-                      <ArrowRight className="h-3 w-3 text-muted/50 transition group-hover:translate-x-0.5 group-hover:text-accent" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border-t border-border/70 pt-4">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-muted uppercase">
-                Quick Actions
-              </p>
-              <div className="mt-2 grid grid-cols-2 gap-1">
-                {PRODUCT_QUICK_LINKS.map((link) => {
-                  const Icon = link.icon;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={onNavigate}
-                      className="group flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-primary/[0.06] hover:text-primary"
-                    >
-                      <Icon className="h-3 w-3 text-primary/70 transition group-hover:text-accent-strong" />
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </div>
+          <div>
+            <p className="text-xs font-medium text-slate-500">
+              Catalog &amp; support
+            </p>
+            <div className="mt-3 grid gap-1">
+              {PRODUCT_QUICK_LINKS.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={onNavigate}
+                    className="group flex items-start gap-3 rounded-lg p-2 transition-colors hover:bg-[#f4f5f7]"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                      <Icon className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[13px] leading-tight font-medium text-navy-deep transition-colors group-hover:text-primary">
+                        {link.label}
+                      </span>
+                      <span className="mt-0.5 block truncate text-[11px] text-slate-500">
+                        {link.description}
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-surface/70 px-5 py-2.5 text-[11px]">
-        <p className="flex items-center gap-1.5 text-muted">
-          <Sparkles className="h-3.5 w-3.5 text-accent-strong" />
-          Need a part not shown? Send the part number, NSN or OEM reference.
+      {/* Quiet bottom bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-[#f6f7f9] px-6 py-3 text-xs">
+        <p className="text-slate-600">
+          Need a part not listed online? Send the part number, NSN, or OEM reference.
         </p>
-        <div className="flex items-center gap-3 font-semibold text-primary">
+        <div className="flex items-center gap-4 font-medium text-navy-deep">
           <a
             href={SITE_CONFIG.phoneHref}
             onClick={onNavigate}
-            className="inline-flex items-center gap-1 transition hover:text-accent-strong"
+            className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-primary"
           >
-            <Phone className="h-3 w-3 text-accent" />
+            <Phone className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.75} />
             {SITE_CONFIG.phone}
           </a>
           <button
@@ -247,9 +213,9 @@ function ProductsBannerMenu({
               onNavigate?.();
               dispatch(openQuoteModal());
             }}
-            className="inline-flex items-center gap-1 transition hover:text-accent-strong"
+            className="inline-flex items-center gap-1.5 text-primary transition-colors hover:text-navy-deep"
           >
-            <Mail className="h-3 w-3 text-accent" />
+            <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
             Quick RFQ
           </button>
         </div>
@@ -451,10 +417,10 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => dispatch(openQuoteModal())}
-            className="group inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[13px] font-medium text-navy-deep transition-colors hover:bg-accent-hover"
           >
-            Request a Quote
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            Request a quote
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
           </button>
         </div>
 
@@ -543,18 +509,6 @@ export default function Navbar() {
                               </Link>
                             );
                           })}
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {PRODUCT_PLATFORM_LINKS.map((link) => (
-                            <Link
-                              key={link.href}
-                              href={link.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-ink transition hover:border-primary/40 hover:text-primary"
-                            >
-                              {link.label}
-                            </Link>
-                          ))}
                         </div>
                         <div className="flex flex-wrap gap-3 border-t border-border/70 pt-2.5 text-[11px] font-semibold text-primary">
                           <Link

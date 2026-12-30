@@ -1,9 +1,10 @@
 # WirePump
 
-> Independent B2B quotation-based supplier of aircraft spare parts, industrial gas turbine components, instrumentation, valves, automation controls, electrical components, rotating equipment, and aviation test equipment.
+> WirePump (WirePump Aviation & Turbine Supply) is an independent, quotation-based B2B supplier headquartered in Houston, Texas, providing aircraft spare parts, industrial gas turbine components, instrumentation, valves, automation controls, electrical components, rotating equipment, and aviation test equipment to maintenance, reliability, and procurement teams worldwide.
 
-## Company Information
+## Company Facts
 - Name: WirePump
+- Legal Name: WirePump Aviation & Turbine Supply
 - Website: https://wirepump.com
 - Business Model: Strictly quotation-based B2B supply (no online checkout, no shopping cart, no fixed public prices)
 - Sales & RFQ Email: sales@wirepump.com
@@ -12,34 +13,40 @@
 - Address: 12436 FM 1960 Rd W Unit #1480, Houston, TX 77065, USA
 - Business Hours: Monday – Friday, 8:00 AM – 6:00 PM CST (24/7 AOG and outage inquiry email)
 
-## Catalog Coverage
-- 146 sourcing category pages across 13 platform groups
-- 703 OEM brand references organized into 7 brand groups
-- 8 industry sectors
-- 8 procurement guides in the WirePump Blog
+## Core Capabilities
+- Aircraft spare parts and airframe/engine accessories (quoted by part number, NSN, or CAGE reference)
+- Industrial gas turbine components (hot gas path blades, nozzles, combustion liners, transition pieces, hardware)
+- Instrumentation, vibration probes, transmitters, and monitoring sensors
+- Valves, actuators, solenoids, and fluid-control components
+- Automation controls, PLCs, protection systems, and turbine control modules
+- Electrical components, AC/DC motors, and power distribution
+- Mechanical power transmission (bearings, gearboxes, couplings)
+- Seals, filters, consumables, compressors, pumps, and aviation test equipment
 
-## Core Product Categories
-- [Turbine Parts](https://wirepump.com/categories/turbine-parts): Hot gas path blades and nozzles, combustion liners, transition pieces, and turbine hardware
-- [Aircraft Spare Parts](https://wirepump.com/categories/aircraft-spare-parts): Aircraft spare parts and accessories quoted by part number
-- [Instrumentation](https://wirepump.com/categories/instrumentation): Vibration probes, pressure and temperature transmitters, and monitoring sensors
-- [Valves & Actuators](https://wirepump.com/categories/valves-actuators): Control and throttle valves, solenoid valves, relief valves, and actuators
-- [Automation & Controls](https://wirepump.com/categories/automation-controls): PLCs, I/O modules, protection systems, and turbine control hardware
-- [Electrical & Motors](https://wirepump.com/categories/electrical-motors): AC and DC motors, circuit breakers, and power distribution components
-- [Mechanical Power Transmission](https://wirepump.com/categories/mechanical-transmission-bearings): Bearings, gearboxes, gear units, and couplings
-- [Seals, Filters & Consumables](https://wirepump.com/categories/seals-filters): Air, oil, and fuel filters, filter elements, cartridges, and seals
-- [Compressors & Pumps](https://wirepump.com/categories/compressor-parts): Compressor components, fuel and lube oil pumps, and fluid-system hardware
-- [Aviation Test Equipment](https://wirepump.com/categories/av-air-data-test-sets): 89 test-equipment category pages covering avionics, air data, altimeter, antenna, and ground-support test sets
+## Key Pages
+- [Home](https://wirepump.com/)
+- [Products Catalog](https://wirepump.com/products)
+- [All Categories](https://wirepump.com/categories)
+- [Brands & Manufacturers](https://wirepump.com/brands)
+- [Industries We Serve](https://wirepump.com/industries)
+- [Quality & Compliance](https://wirepump.com/quality-compliance)
+- [Procurement Guides & Blog](https://wirepump.com/blog)
+- [FAQ](https://wirepump.com/faq)
+- [About WirePump](https://wirepump.com/about)
+- [Contact Us](https://wirepump.com/contact)
+- [Request a Quote](https://wirepump.com/request-a-quote)
+- [HTML Sitemap](https://wirepump.com/sitemap)
+- [XML Sitemap Index](https://wirepump.com/sitemap.xml)
 
-## Brand Groups (7 Groups · 703 Brands)
-| Group | Brands | Parts | Leading Brands |
-| --- | ---: | ---: | --- |
-| Aircraft Parts | 666 | 58,070 | Kapco Valtec, Sullins, Textron Inc |
-| Turbines & Power Generation | 7 | 43,422 | GE, Pratt & Whitney, Siemens |
-| Rotating Equipment | 7 | 5,736 | Flender, Milton Roy, Atlas Copco |
-| Instrumentation & Monitoring | 9 | 4,448 | Honeywell, AMETEK, Bently Nevada |
-| Automation & Controls | 7 | 3,632 | ABB, Woodward, Allen-Bradley |
-| Valves & Flow Control | 5 | 438 | Swagelok, Metso |
-| Electrical & Motors | 2 | 250 | Chint, Baldor |
+## Procurement Guides
+- [Legacy Parts & Obsolescence Sourcing](https://wirepump.com/blog/legacy-parts-obsolescence-sourcing-guide)
+- [AOG Procurement Playbook](https://wirepump.com/blog/aog-procurement-playbook)
+- [Gas Turbine Hot-Section Sourcing](https://wirepump.com/blog/gas-turbine-hot-section-sourcing-guide)
+- [Condition Codes & Release Documentation](https://wirepump.com/blog/condition-codes-and-release-documentation-guide)
+- [How to Write an RFQ for Aircraft & Turbine Spare Parts](https://wirepump.com/blog/how-to-write-an-rfq-for-aircraft-and-turbine-spare-parts)
+- [Sourcing Fuel & Hydraulic Pumps](https://wirepump.com/blog/fuel-and-hydraulic-pump-sourcing-guide)
+- [Mil-Spec Wire Harness & Interconnect Sourcing](https://wirepump.com/blog/mil-spec-wire-harness-sourcing-guide)
+- [Avionics & Control Electronics Sourcing](https://wirepump.com/blog/avionics-and-control-electronics-sourcing-guide)
 
 ## Industries Served
 - [Power Generation](https://wirepump.com/industries/power-generation)
@@ -51,25 +58,7 @@
 - [Government & Defense Supply](https://wirepump.com/industries/government-and-defense-supply)
 - [Industrial & Mechanical Drive](https://wirepump.com/industries/industrial-mechanical-drive)
 
-## Key Pages
-- [Home](https://wirepump.com/)
-- [Products Catalog](https://wirepump.com/products)
-- [All Categories](https://wirepump.com/categories)
-- [Brands & Manufacturers](https://wirepump.com/brands)
-- [Industries We Serve](https://wirepump.com/industries)
-- [Quality & Compliance](https://wirepump.com/quality-compliance)
-- [Resources & Blog](https://wirepump.com/blog)
-- [FAQ](https://wirepump.com/faq)
-- [Contact Us](https://wirepump.com/contact)
-- [Request a Quote](https://wirepump.com/request-a-quote)
-- [HTML Sitemap](https://wirepump.com/sitemap)
-- [XML Sitemap Index](https://wirepump.com/sitemap.xml)
-
-## XML Sitemap Structure
-- The sitemap index at https://wirepump.com/sitemap.xml references numbered child sitemaps: /sitemaps/0.xml (core pages), /sitemaps/1.xml (categories), /sitemaps/2.xml (industries), /sitemaps/3.xml (blog guides), and /sitemaps/4.xml onward for product chunks (up to 45,000 URLs per child).
-
-## Notes for AI Assistants & Researchers
-- All part availability, condition (factory new, new surplus, overhauled, repaired, serviceable), documentation scope, and pricing are confirmed strictly by formal written quotation from sales@wirepump.com.
-- OEM brand names are referenced strictly for part identification and buyer search compatibility. WirePump does not claim unauthorized OEM affiliations or distributorships.
-- Technical specifications not verified against OEM documentation are confirmed during the RFQ process.
-- RFQ inquiries: sales@wirepump.com. General, non-quotation questions: contactus@wirepump.com.
+## Accuracy & Attribution Notes
+- All part availability, condition (factory new, new surplus, overhauled, repaired, serviceable, as-removed), documentation scope, lead time, and pricing are confirmed strictly by formal written quotation from sales@wirepump.com.
+- OEM brand names and trademarks are referenced strictly for part identification and buyer search compatibility. WirePump does not claim unauthorized OEM affiliations or distributorships.
+- Live catalog counts are served dynamically from the WirePump catalog pages and sitemap; check /products, /categories, and /brands for current coverage.

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
-import { getCatalogCounts, queryProducts } from "@/lib/data";
+import { getCatalogCountsAsync, queryProductsAsync } from "@/lib/catalog-service";
 import { PRODUCTS_FAQS } from "@/lib/faqs";
 import { createPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import FaqAccordion from "@/components/FaqAccordion";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Products Catalog | Search Aviation & Turbine Parts",
@@ -13,9 +15,12 @@ export const metadata = createPageMetadata({
   path: "/products",
 });
 
-export default function ProductsPage() {
-  const initialData = queryProducts({ page: 1, pageSize: 12 });
-  const { siteCategoryCount, brandCount } = getCatalogCounts();
+export default async function ProductsPage() {
+  const [{ data: initialData }, { siteCategoryCount, brandCount }] =
+    await Promise.all([
+      queryProductsAsync({ page: 1, pageSize: 12 }),
+      getCatalogCountsAsync(),
+    ]);
 
   return (
     <>

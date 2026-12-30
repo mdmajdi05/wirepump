@@ -969,6 +969,14 @@ export function queryProducts(params: {
   const matchedIndustryPlatformSlugs = new Set(
     (matchedIndustry?.platformSlugs ?? []).map(normalizeTaxonomyValue)
   );
+  const matchedSiteCategoryAliases = new Set(
+    matchedSiteCategory
+      ? [
+          normalizeTaxonomyValue(matchedSiteCategory.slug),
+          ...(matchedSiteCategory.categorySlugs ?? []).map(normalizeTaxonomyValue),
+        ].filter(Boolean)
+      : []
+  );
 
   const matchedBrand =
     brandParam && brandParam !== "all"
@@ -983,10 +991,19 @@ export function queryProducts(params: {
     : brandParam;
 
   const filtered = all.filter((item) => {
+    const tagSet = new Set(
+      (item.tags ?? []).flatMap((t) => {
+        const n = normalizeTaxonomyValue(t);
+        const s = slugifyBrand(n);
+        return s && s !== n ? [n, s] : n ? [n] : [];
+      })
+    );
+
     if (matchedProductCategory) {
+      const targetSlug = normalizeTaxonomyValue(matchedProductCategory.slug);
       if (
-        normalizeTaxonomyValue(item.categorySlug) !==
-        normalizeTaxonomyValue(matchedProductCategory.slug)
+        normalizeTaxonomyValue(item.categorySlug) !== targetSlug &&
+        !tagSet.has(targetSlug)
       ) {
         return false;
       }
@@ -997,13 +1014,20 @@ export function queryProducts(params: {
       const inPlatform = matchedIndustryPlatformSlugs.has(
         normalizeTaxonomyValue(item.siteCategorySlug)
       );
-      if (!inRawCategory && !inPlatform) return false;
+      const inTags =
+        [...matchedIndustryRawSlugs].some((s) => tagSet.has(s)) ||
+        [...matchedIndustryPlatformSlugs].some((s) => tagSet.has(s));
+      if (!inRawCategory && !inPlatform && !inTags) return false;
     } else if (matchedSiteCategory) {
-      if (item.siteCategorySlug !== matchedSiteCategory.slug) return false;
+      const inPrimary = item.siteCategorySlug === matchedSiteCategory.slug;
+      const inTags = [...matchedSiteCategoryAliases].some((s) => tagSet.has(s));
+      if (!inPrimary && !inTags) return false;
     } else if (rawCategoryFilter) {
       const rawMatch =
         normalizeTaxonomyValue(item.categorySlug) === rawCategoryFilter ||
-        normalizeTaxonomyValue(item.sourceCategory) === rawCategoryFilter;
+        normalizeTaxonomyValue(item.sourceCategory) === rawCategoryFilter ||
+        tagSet.has(rawCategoryFilter) ||
+        tagSet.has(slugifyBrand(rawCategoryFilter));
       if (!rawMatch) return false;
     }
 
@@ -1085,4 +1109,51 @@ export function queryProducts(params: {
       brands: brandFacets,
     },
   };
+}
+
+/**
+ * Returns normalized slug sets for brands and categories present in the local
+ * data/brands.json, data/categories.json, and data/site-categories.json files.
+ * Used to filter API responses strictly to the curated local taxonomy.
+ */
+export function getCuratedTaxonomySets(): {
+  brandSlugs: Set<string>;
+  categorySlugs: Set<string>;
+} {
+  const brandSlugs = new Set<string>();
+  for (const b of getBrands()) {
+    const slug = normalizeTaxonomyValue(getBrandFilterSlug(b));
+    if (slug) brandSlugs.add(slug);
+    const nameSlug = slugifyBrand(b.name);
+    if (nameSlug) brandSlugs.add(nameSlug);
+    for (const alias of b.aliases ?? []) {
+      const a = slugifyBrand(alias);
+      if (a) brandSlugs.add(a);
+    }
+  }
+
+  const categorySlugs = new Set<string>();
+  for (const c of getSiteCategories()) {
+    const slug = normalizeTaxonomyValue(c.slug);
+    if (slug) categorySlugs.add(slug);
+    for (const alias of c.categorySlugs ?? []) {
+      const a = normalizeTaxonomyValue(alias);
+      if (a) categorySlugs.add(a);
+    }
+  }
+  const bundle = getCategoriesBundle();
+  for (const c of bundle.productCategories) {
+    const slug = normalizeTaxonomyValue(c.slug);
+    if (slug) categorySlugs.add(slug);
+  }
+  for (const c of bundle.partCategories) {
+    const slug = normalizeTaxonomyValue(c.slug);
+    if (slug) categorySlugs.add(slug);
+  }
+  for (const ind of bundle.industries) {
+    const slug = normalizeTaxonomyValue(ind.slug);
+    if (slug) categorySlugs.add(slug);
+  }
+
+  return { brandSlugs, categorySlugs };
 }

@@ -1,18 +1,10 @@
 {
-  "generatedAt": "2026-12-20T14:21:00.645Z",
+  "generatedAt": "2026-12-30T06:26:56.430Z",
   "shardSize": 50,
   "shards": [
     {
       "file": "site-categories-000.json",
-      "count": 50
-    },
-    {
-      "file": "site-categories-001.json",
-      "count": 50
-    },
-    {
-      "file": "site-categories-002.json",
-      "count": 46
+      "count": 10
     }
   ]
 }

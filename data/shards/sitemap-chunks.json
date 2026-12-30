@@ -9,7 +9,7 @@
     "chunkId": "1",
     "kind": "categories",
     "file": "",
-    "urlCount": 146
+    "urlCount": 10
   },
   {
     "chunkId": "2",
@@ -27,18 +27,6 @@
     "chunkId": "4",
     "kind": "products",
     "file": "sitemap-products-0.json",
-    "urlCount": 45000
-  },
-  {
-    "chunkId": "5",
-    "kind": "products",
-    "file": "sitemap-products-1.json",
-    "urlCount": 45000
-  },
-  {
-    "chunkId": "6",
-    "kind": "products",
-    "file": "sitemap-products-2.json",
-    "urlCount": 29510
+    "urlCount": 20000
   }
 ]

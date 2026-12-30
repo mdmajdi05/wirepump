@@ -4,6 +4,8 @@ export const SITE_CONFIG = {
   domain: "wirepump.com",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://wirepump.com",
   tagline: "Precision Aviation, Turbine & Fluid-System Spare Parts Sourcing",
+  canonicalDefinition:
+    "WirePump (WirePump Aviation & Turbine Supply) is an independent, quotation-based B2B supplier headquartered in Houston, Texas, providing aircraft spare parts, industrial gas turbine components, instrumentation, valves, automation controls, electrical components, rotating equipment, and aviation test equipment to maintenance, reliability, and procurement teams worldwide.",
   description:
     "WirePump is a B2B quotation-based supplier of aircraft spare parts, industrial gas turbine components, instrumentation, valves, automation controls, rotating equipment, electrical components, and aviation test equipment sourced globally from Houston, Texas.",
   email: "sales@wirepump.com",
@@ -21,7 +23,8 @@ export const SITE_CONFIG = {
   },
   hours: "Monday – Friday, 8:00 AM – 6:00 PM CST (24/7 AOG Inquiry Email)",
   social: {
-    linkedin: "https://www.linkedin.com",
+    // [NEEDS INPUT] Add verified official profile URLs only; empty strings are omitted from JSON-LD sameAs.
+    linkedin: "",
   },
 } as const;
 

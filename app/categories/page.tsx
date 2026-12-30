@@ -7,11 +7,11 @@ import {
   ListChecks,
 } from "lucide-react";
 import {
-  getBrandGroupSummaries,
-  getCatalogCounts,
-  getFsgCategories,
-  getSiteCategories,
-} from "@/lib/data";
+  getBrandGroupSummariesAsync,
+  getCatalogCountsAsync,
+  getFsgCategoriesAsync,
+  getSiteCategoriesAsync,
+} from "@/lib/catalog-service";
 import { CATEGORIES_FAQS } from "@/lib/faqs";
 import { buildDirectorySchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -21,6 +21,8 @@ import CategoriesDirectory from "@/components/CategoriesDirectory";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Product Categories | Aviation & Turbine Parts",
@@ -54,17 +56,24 @@ const MULTI_CATEGORY_POINTS = [
   "Split long lists into firm outage requirements and inspection-contingent options.",
 ];
 
-export default function CategoriesPage() {
-  const categories = getSiteCategories();
-  const fsgCategories = getFsgCategories();
-  const brandGroups = getBrandGroupSummaries();
-  const {
-    siteCategoryCount,
-    siteCategoryGroupCount,
-    brandCount,
-    brandGroupCount,
-    industryCount,
-  } = getCatalogCounts();
+export default async function CategoriesPage() {
+  const [
+    { data: categories },
+    fsgCategories,
+    brandGroups,
+    {
+      siteCategoryCount,
+      siteCategoryGroupCount,
+      brandCount,
+      brandGroupCount,
+      industryCount,
+    },
+  ] = await Promise.all([
+    getSiteCategoriesAsync(),
+    getFsgCategoriesAsync(),
+    getBrandGroupSummariesAsync(),
+    getCatalogCountsAsync(),
+  ]);
 
   return (
     <>
