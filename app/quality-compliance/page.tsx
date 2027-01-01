@@ -105,7 +105,7 @@ export default function QualityCompliancePage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <QuoteButton
               subject="Quality & Documentation Requirements"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
             >
               Discuss Quality Requirements
               <ArrowRight className="h-3.5 w-3.5" />

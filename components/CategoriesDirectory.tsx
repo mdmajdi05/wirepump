@@ -85,7 +85,7 @@ export default function CategoriesDirectory({
                 value={selectedGroup}
                 onChange={(e) => handleGroupChange(e.target.value)}
                 aria-label="Filter categories by group"
-                className="w-full rounded-xl border border-border bg-surface/60 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:bg-white"
+                className="w-full rounded-xl border border-border bg-surface/60 px-3.5 py-2.5 text-base text-ink outline-none transition focus:border-primary focus:bg-white sm:text-sm"
               >
                 <option value="all">All Groups ({groups.length})</option>
                 {groups.map(([group, count]) => (

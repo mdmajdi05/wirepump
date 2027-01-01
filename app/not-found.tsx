@@ -45,10 +45,10 @@ const QUICK_SECTIONS = [
       "Filter parts by manufacturer references including GE, Pratt & Whitney, Honeywell, ABB, and more.",
     href: "/brands",
     icon: Factory,
-    iconBg: "from-amber-400 to-orange-500",
-    hoverBorder: "hover:border-amber-300",
-    tint: "hover:bg-amber-50/60",
-    linkColor: "text-amber-600 group-hover:text-amber-700",
+    iconBg: "from-navy to-primary",
+    hoverBorder: "hover:border-blue-300",
+    tint: "hover:bg-blue-50/60",
+    linkColor: "text-primary group-hover:text-navy",
   },
   {
     title: "Industries We Serve",
@@ -88,7 +88,7 @@ const QUICK_SECTIONS = [
 const POPULAR_LINKS = [
   { label: "Turbine parts", query: "turbine", style: "border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100" },
   { label: "Aircraft spares", query: "aircraft", style: "border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100" },
-  { label: "Valves & actuators", query: "valve", style: "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100" },
+  { label: "Valves & actuators", query: "valve", style: "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100" },
   { label: "Bearings & seals", query: "bearing", style: "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" },
   { label: "Sensors", query: "sensor", style: "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100" },
 ];
@@ -99,7 +99,7 @@ export default function NotFound() {
       {/* Animated colorful ambient orbs */}
       <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 animate-pulse rounded-full bg-sky-300/35 blur-3xl" />
       <div
-        className="pointer-events-none absolute top-10 -right-24 h-80 w-80 animate-pulse rounded-full bg-amber-300/35 blur-3xl"
+        className="pointer-events-none absolute top-10 -right-24 h-80 w-80 animate-pulse rounded-full bg-blue-300/30 blur-3xl"
         style={{ animationDelay: "1s" }}
       />
       <div
@@ -112,7 +112,7 @@ export default function NotFound() {
         <div className="mx-auto max-w-3xl text-center">
           {/* Floating radar emblem + compact animated badge */}
           <div className="relative mx-auto flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
-            <span className="absolute inset-0 animate-ping rounded-full bg-gradient-to-r from-sky-400/25 via-indigo-400/25 to-amber-400/25" style={{ animationDuration: "2.6s" }} />
+            <span className="absolute inset-0 animate-ping rounded-full bg-gradient-to-r from-sky-400/25 via-indigo-400/25 to-blue-500/25" style={{ animationDuration: "2.6s" }} />
             <span className="absolute inset-2 rounded-full border-2 border-dashed border-sky-400/60 animate-spin" style={{ animationDuration: "18s" }} />
             <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-deep via-primary to-sky-500 text-white shadow-lg sm:h-20 sm:w-20">
               <Compass className="h-8 w-8 animate-spin sm:h-10 sm:w-10" style={{ animationDuration: "8s" }} strokeWidth={1.6} />
@@ -135,14 +135,14 @@ export default function NotFound() {
             <span className="inline-block animate-bounce bg-gradient-to-br from-violet-500 to-pink-500 bg-clip-text font-display text-5xl font-bold text-transparent sm:text-7xl" style={{ animationDuration: "2.2s", animationDelay: "0.2s" }}>
               0
             </span>
-            <span className="inline-block animate-bounce bg-gradient-to-br from-amber-500 to-orange-600 bg-clip-text font-display text-5xl font-bold text-transparent sm:text-7xl" style={{ animationDuration: "2.2s", animationDelay: "0.4s" }}>
+            <span className="inline-block animate-bounce bg-gradient-to-br from-navy to-primary bg-clip-text font-display text-5xl font-bold text-transparent sm:text-7xl" style={{ animationDuration: "2.2s", animationDelay: "0.4s" }}>
               4
             </span>
           </div>
 
           <h1 className="mt-3 font-display text-[1.9rem] leading-[1.1] font-semibold tracking-[-0.02em] text-navy-deep sm:text-4xl">
             This route went{" "}
-            <span className="bg-gradient-to-r from-primary via-violet-600 to-amber-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-navy-deep via-primary to-blue-500 bg-clip-text text-transparent">
               off the radar
             </span>
           </h1>
@@ -171,7 +171,7 @@ export default function NotFound() {
           </div>
 
           <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-            <QuoteButton className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-navy-deep shadow-glow transition hover:-translate-y-0.5 hover:bg-accent-hover sm:w-auto">
+            <QuoteButton className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-primary-hover sm:w-auto">
               <Mail className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               Request a quote
             </QuoteButton>
@@ -243,7 +243,7 @@ export default function NotFound() {
           <div className="pointer-events-none absolute -bottom-16 left-10 h-44 w-44 rounded-full bg-violet-400/25 blur-2xl" />
           <div className="relative flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold text-blue-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 Houston Sourcing Desk
               </p>
@@ -260,12 +260,12 @@ export default function NotFound() {
                 href={SITE_CONFIG.phoneHref}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-3 font-mono text-xs font-semibold text-white backdrop-blur transition hover:bg-white/20 sm:w-auto"
               >
-                <Phone className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.75} />
+                <Phone className="h-3.5 w-3.5 text-blue-300" strokeWidth={1.75} />
                 {SITE_CONFIG.phone}
               </a>
               <Link
                 href="/contact"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-3 text-xs font-bold text-navy-deep shadow-glow transition hover:bg-accent-hover sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-5 py-3 text-xs font-bold text-white shadow-glow transition hover:bg-primary-hover sm:w-auto"
               >
                 Contact desk
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

@@ -279,7 +279,7 @@ export default function HtmlSitemapPage() {
             <div className="flex shrink-0 flex-wrap gap-2.5">
               <Link
                 href="/products"
-                className="rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition hover:bg-accent-hover"
+                className="rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-glow transition hover:bg-primary-hover"
               >
                 Search Products
               </Link>

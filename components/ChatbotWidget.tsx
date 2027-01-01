@@ -37,7 +37,7 @@ function WireBotMark({
       fill="none"
     >
       {/* Flat solid-navy geometric badge (unslop: no gradient tile) */}
-      <rect width="40" height="40" rx="10" fill="#0b2239" />
+      <rect width="40" height="40" rx="10" fill="#0f172a" />
       <path
         d="M11 15L15.5 26.5L20 16L24.5 26.5L29 15"
         stroke="#ffffff"
@@ -45,7 +45,7 @@ function WireBotMark({
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="20" cy="10.5" r="2" fill="#f7941d" />
+      <circle cx="20" cy="10.5" r="2" fill="#60a5fa" />
     </svg>
   );
 }
@@ -320,7 +320,7 @@ export default function ChatbotWidget() {
               <div>
                 <p className="flex items-center gap-2 font-display text-[15px] leading-tight font-bold tracking-tight text-navy-deep">
                   WireBot
-                  <span className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[9px] font-bold tracking-[0.12em] text-primary uppercase">
+                  <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[9px] font-bold tracking-[0.12em] text-primary uppercase">
                     Concierge
                   </span>
                 </p>
@@ -480,7 +480,7 @@ export default function ChatbotWidget() {
               type="submit"
               disabled={typing || !input.trim()}
               aria-label="Send message"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-navy-deep shadow-glow transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-glow transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -522,7 +522,7 @@ export default function ChatbotWidget() {
                   </button>
                 </div>
               </div>
-              <div className="h-1 w-full bg-gradient-to-r from-accent via-amber-300 to-primary" />
+              <div className="h-1 w-full bg-gradient-to-r from-navy via-primary to-accent" />
 
               <div className="relative p-3.5">
                 <div className="space-y-2">
@@ -530,7 +530,7 @@ export default function ChatbotWidget() {
                     href={`mailto:${SITE_CONFIG.email}`}
                     className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-surface/60 p-2.5 transition hover:border-accent/60 hover:bg-white hover:shadow-soft"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-navy-deep shadow-sm">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-hover text-white shadow-sm">
                       <Mail className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -584,7 +584,7 @@ export default function ChatbotWidget() {
                 <Link
                   href="/contact"
                   onClick={() => setContactOpen(false)}
-                  className="group mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-navy-deep via-navy to-primary px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:from-accent hover:via-accent hover:to-accent-hover hover:text-navy-deep"
+                  className="group mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-navy-deep via-navy to-primary px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:from-primary hover:via-primary hover:to-primary-hover hover:text-white"
                 >
                   Open Contact Page
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -606,7 +606,7 @@ export default function ChatbotWidget() {
             aria-label="Contact Us — open direct contact options"
             className="group relative inline-flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 py-2 pr-3.5 pl-2 text-navy shadow-[0_18px_44px_-18px_rgba(6,22,40,0.6)] backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-accent/70 hover:shadow-[0_22px_50px_-16px_rgba(247,148,29,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-navy-deep shadow-sm">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-hover text-white shadow-sm">
               <Headset className="h-4 w-4" />
               <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
             </span>
@@ -642,7 +642,7 @@ export default function ChatbotWidget() {
                 RFQ concierge
               </span>
             </span>
-            <span className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-navy-deep transition-colors group-hover:bg-accent-hover">
+            <span className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition-colors group-hover:bg-primary-hover">
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
             </span>
           </button>

@@ -136,7 +136,7 @@ export default async function CategoryDetailPage({
               <QuoteButton
                 subject={`RFQ: ${category.name}`}
                 productName={category.name}
-                className="rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+                className="rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
               >
                 Request Category Quote
               </QuoteButton>

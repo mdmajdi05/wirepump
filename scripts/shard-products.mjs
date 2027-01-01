@@ -26,12 +26,10 @@ const SITEMAP_CHUNK_SIZE = Number(process.env.SITEMAP_CHUNK_SIZE || 45000);
 
 function sanitizeProduct(raw) {
   // Strictly quotation-based B2B: strip unitPrice, currency, quantityAvailable from output shards
-  const {
-    unitPrice: _unitPrice,
-    currency: _currency,
-    quantityAvailable: _quantityAvailable,
-    ...rest
-  } = raw;
+  const rest = { ...raw };
+  delete rest.unitPrice;
+  delete rest.currency;
+  delete rest.quantityAvailable;
 
   return {
     ...rest,

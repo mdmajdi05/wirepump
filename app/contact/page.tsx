@@ -278,7 +278,7 @@ export default function ContactPage() {
                     <span
                       className={`flex h-11 w-11 items-center justify-center rounded-xl ${
                         route.accent
-                          ? "bg-accent text-navy-deep shadow-glow"
+                          ? "bg-primary text-white shadow-glow"
                           : "bg-navy text-accent"
                       }`}
                     >
@@ -331,7 +331,7 @@ export default function ContactPage() {
                   </ul>
                   <div className="relative mt-5 flex flex-wrap gap-2.5">
                     {route.accent ? (
-                      <QuoteButton className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition hover:bg-accent-hover">
+                      <QuoteButton className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-glow transition hover:bg-primary-hover">
                         Open Quote Popup
                       </QuoteButton>
                     ) : (

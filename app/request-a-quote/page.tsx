@@ -266,7 +266,7 @@ export default function RequestAQuotePage() {
             {/* Urgent callout */}
             <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-accent/30 bg-gradient-to-br from-accent-soft via-white to-surface p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-navy-deep shadow-glow">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-glow">
                   <Phone className="h-4.5 w-4.5" />
                 </span>
                 <div>

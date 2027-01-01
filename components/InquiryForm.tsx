@@ -93,7 +93,7 @@ export default function InquiryForm({
             value={form.fullName}
             onChange={(e) => updateField("fullName", e.target.value)}
             placeholder="e.g. Jordan Rivera"
-            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
           />
         </div>
 
@@ -107,7 +107,7 @@ export default function InquiryForm({
             value={form.companyName}
             onChange={(e) => updateField("companyName", e.target.value)}
             placeholder="e.g. AeroTech Maintenance LLC"
-            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
           />
         </div>
 
@@ -121,7 +121,7 @@ export default function InquiryForm({
             value={form.email}
             onChange={(e) => updateField("email", e.target.value)}
             placeholder="name@company.com"
-            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
           />
         </div>
 
@@ -134,7 +134,7 @@ export default function InquiryForm({
             value={form.phone}
             onChange={(e) => updateField("phone", e.target.value)}
             placeholder="+1 (713) 000-0000"
-            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
           />
         </div>
 
@@ -148,7 +148,7 @@ export default function InquiryForm({
             value={form.country}
             onChange={(e) => updateField("country", e.target.value)}
             placeholder="United States"
-            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
           />
         </div>
 
@@ -164,7 +164,7 @@ export default function InquiryForm({
                 e.target.value as typeof form.inquiryType
               )
             }
-            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
           >
             <option value="Request a Quote">Request a Quote</option>
             <option value="Product Information">Product Information</option>
@@ -187,7 +187,7 @@ export default function InquiryForm({
               value={form.partNumber}
               onChange={(e) => updateField("partNumber", e.target.value)}
               placeholder="e.g. L250-2369F"
-              className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 font-mono text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 font-mono text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
             />
           </div>
 
@@ -200,7 +200,7 @@ export default function InquiryForm({
               value={form.productName}
               onChange={(e) => updateField("productName", e.target.value)}
               placeholder="e.g. LM2500 turbine blade"
-              className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
             />
           </div>
 
@@ -213,7 +213,7 @@ export default function InquiryForm({
               value={form.quantity}
               onChange={(e) => updateField("quantity", e.target.value)}
               placeholder="e.g. 2"
-              className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
             />
           </div>
         </div>
@@ -229,7 +229,7 @@ export default function InquiryForm({
           value={form.message}
           onChange={(e) => updateField("message", e.target.value)}
           placeholder="Include engine/turbine model, required documentation (e.g., CoC / release certificates), target delivery date, or additional line items..."
-          className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15"
+          className="w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/15 sm:text-sm"
         />
         <p className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-muted">
           <Mail className="h-3.5 w-3.5 text-primary" />
@@ -240,7 +240,7 @@ export default function InquiryForm({
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover sm:w-auto"
       >
         <Send className="h-4 w-4" />
         Submit B2B Inquiry

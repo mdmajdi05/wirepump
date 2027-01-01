@@ -73,7 +73,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <QuoteButton
             partNumber={product.partNumber}
             productName={product.displayTitle}
-            className="flex-1 rounded-lg bg-accent px-3 py-2.5 text-center text-xs font-medium text-navy-deep transition-colors hover:bg-accent-hover"
+            className="flex-1 rounded-lg bg-navy px-3 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-navy-deep"
           >
             Request quote
           </QuoteButton>

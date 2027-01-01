@@ -183,7 +183,7 @@ export default function QuoteModal() {
                   : "/request-a-quote"
               }
               onClick={() => dispatch(closeQuoteModal())}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition hover:bg-accent-hover"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-navy px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-navy-deep"
             >
               <FileText className="h-3.5 w-3.5" />
               Open Full RFQ Form

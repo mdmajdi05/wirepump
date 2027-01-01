@@ -90,12 +90,10 @@ function shardArray(items, chunkSize, outDir, prefix) {
 
 function sanitizeProduct(raw, fallbackIndex) {
   // Strictly quotation-based B2B: remove pricing and stock quantities
-  const {
-    unitPrice: _unitPrice,
-    currency: _currency,
-    quantityAvailable: _quantityAvailable,
-    ...rest
-  } = raw;
+  const rest = { ...raw };
+  delete rest.unitPrice;
+  delete rest.currency;
+  delete rest.quantityAvailable;
 
   const baseSlug = slugify(raw.slug || raw.partNumber || raw.id || `part-${fallbackIndex}`);
 

@@ -318,7 +318,7 @@ export default function CatalogBrowser({
                 id="catalog-category-select"
                 value={categoryValue}
                 onChange={(e) => dispatch(setCategoryFilter(e.target.value))}
-                className="h-11 w-full rounded-lg border border-slate-200 bg-[#f6f7f9] px-3 text-sm text-navy-deep outline-none transition focus:border-primary/50 focus:bg-white focus:ring-2 focus:ring-primary/15"
+                className="h-11 w-full rounded-lg border border-slate-200 bg-[#f6f7f9] px-3 text-base text-navy-deep outline-none transition focus:border-primary/50 focus:bg-white focus:ring-2 focus:ring-primary/15 sm:text-sm"
               >
                 <option value="all">All categories</option>
                 {categoryValue !== "all" &&
@@ -583,7 +583,7 @@ export default function CatalogBrowser({
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 placeholder="Page"
-                className="h-9 w-20 rounded-lg border border-slate-200 bg-white px-2.5 font-mono text-xs text-navy-deep outline-none tabular-nums focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-9 w-20 rounded-lg border border-slate-200 bg-white px-2.5 font-mono text-base text-navy-deep outline-none tabular-nums focus:border-primary/50 focus:ring-2 focus:ring-primary/15 sm:text-xs"
               />
               <button
                 type="submit"

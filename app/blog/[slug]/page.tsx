@@ -91,9 +91,9 @@ export default async function BlogPostPage({
       <ReadingProgressBar />
       <JsonLd data={buildBlogPostingSchema(post)} />
 
-      <section className="relative isolate overflow-hidden border-b border-sky-100 bg-gradient-to-br from-[#f8fbff] via-[#eef6ff] to-[#fff8ef] py-12 text-navy-deep">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-200/45 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-amber-200/40 blur-3xl" />
+      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#eff6ff] py-12 text-navy-deep">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-200/35 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-slate-200/45 blur-3xl" />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -111,7 +111,7 @@ export default async function BlogPostPage({
               Updated {post.updatedAt}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-amber-600" />
+              <Clock className="h-3.5 w-3.5 text-primary" />
               {post.readingMinutes} min read
             </span>
           </div>
@@ -129,7 +129,7 @@ export default async function BlogPostPage({
               </span>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex items-center gap-1.5 font-mono font-semibold text-primary transition hover:text-amber-600"
+                className="inline-flex items-center gap-1.5 font-mono font-semibold text-primary transition hover:text-navy"
               >
                 <Mail className="h-3.5 w-3.5" />
                 {SITE_CONFIG.email}
@@ -289,7 +289,7 @@ export default async function BlogPostPage({
                 <div className="flex shrink-0 flex-col gap-2.5">
                   <QuoteButton
                     subject={`Inquiry from guide: ${post.title}`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
                   >
                     Request a Quote
                     <ArrowRight className="h-3.5 w-3.5" />

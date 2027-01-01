@@ -33,7 +33,7 @@ export function ReadingProgressBar() {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-sky-400 via-primary to-amber-500 transition-[width] duration-150"
+        className="h-full bg-gradient-to-r from-navy via-primary to-accent transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -120,11 +120,11 @@ export function BlogActionBar({ slug }: { slug: string }) {
         aria-pressed={saved}
         className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-sm transition ${
           saved
-            ? "border-amber-300 bg-amber-50 text-amber-700"
-            : "border-slate-200 bg-white text-navy hover:border-amber-300 hover:text-amber-700"
+            ? "border-blue-300 bg-blue-50 text-primary"
+            : "border-slate-200 bg-white text-navy hover:border-blue-300 hover:text-primary"
         }`}
       >
-        <Bookmark className={`h-3.5 w-3.5 ${saved ? "fill-amber-500 text-amber-500" : ""}`} />
+        <Bookmark className={`h-3.5 w-3.5 ${saved ? "fill-primary text-primary" : ""}`} />
         {saved ? "Saved" : "Save Guide"}
       </button>
       <button
@@ -181,7 +181,7 @@ export function StickyToc({ sections }: { sections: SectionLink[] }) {
               >
                 <span
                   className={`font-mono text-[10px] font-bold ${
-                    isActive ? "text-amber-600" : "text-slate-400"
+                    isActive ? "text-primary" : "text-slate-400"
                   }`}
                 >
                   {String(idx + 1).padStart(2, "0")}

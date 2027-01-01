@@ -111,7 +111,7 @@ function ProductsBannerMenu({
             <Link
               href="/products"
               onClick={onNavigate}
-              className="flex items-center justify-between rounded-lg bg-accent px-3.5 py-2.5 text-xs font-medium text-navy-deep transition-colors hover:bg-accent-hover"
+              className="flex items-center justify-between rounded-lg bg-navy px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-navy-deep"
             >
               Browse full catalog
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -417,7 +417,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => dispatch(openQuoteModal())}
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[13px] font-medium text-navy-deep transition-colors hover:bg-accent-hover"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-navy-deep"
           >
             Request a quote
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -569,7 +569,7 @@ export default function Navbar() {
                 setMobileOpen(false);
                 dispatch(openQuoteModal());
               }}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-center text-sm font-bold text-navy-deep shadow-glow transition hover:bg-accent-hover"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-navy-deep"
             >
               Request a Quote
               <ArrowRight className="h-4 w-4" />

@@ -93,12 +93,12 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
       {!isFiltered && featured && (
         <article className="group overflow-hidden rounded-3xl border border-sky-200/80 bg-white shadow-[0_24px_60px_-34px_rgba(22,92,168,0.22)] transition duration-300 hover:border-primary/40 hover:shadow-card">
           <div className="grid lg:grid-cols-12">
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#e7f3ff] via-[#f4f9ff] to-[#fff4e4] p-7 lg:col-span-5 lg:p-9">
-              <div className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full border border-sky-200/80 bg-white/40" />
-              <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-amber-200/40 blur-2xl" />
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#eff6ff] via-[#f8fafc] to-[#f1f5f9] p-7 lg:col-span-5 lg:p-9">
+              <div className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full border border-blue-200/80 bg-white/40" />
+              <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-blue-200/40 blur-2xl" />
               <div className="relative flex h-full flex-col justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-white/90 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-amber-700 uppercase shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-300/80 bg-white/90 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-primary uppercase shadow-sm">
                     <Sparkles className="h-3 w-3" />
                     Featured Guide
                   </span>
@@ -116,8 +116,8 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                     <CalendarDays className="h-3.5 w-3.5 text-primary" />
                     {featured.publishedAt}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 ring-1 ring-amber-200/70">
-                    <Clock className="h-3.5 w-3.5 text-amber-600" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 ring-1 ring-blue-200/70">
+                    <Clock className="h-3.5 w-3.5 text-primary" />
                     {featured.readingMinutes} min read
                   </span>
                 </div>
@@ -183,7 +183,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort guides"
-              className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-navy outline-none transition focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+              className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-base font-semibold text-navy outline-none transition focus:border-primary/50 focus:ring-2 focus:ring-primary/15 sm:text-xs"
             >
               <option value="newest">Sort: Newest</option>
               <option value="shortest">Sort: Shortest read</option>
@@ -257,7 +257,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
             <button
               type="button"
               onClick={resetAll}
-              className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-800"
+              className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-navy"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -313,7 +313,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                 <span className="inline-flex items-center gap-3 font-medium">
                   <span>{post.publishedAt}</span>
                   <span className="inline-flex items-center gap-1 text-slate-500">
-                    <Clock className="h-3 w-3 text-amber-500" />
+                    <Clock className="h-3 w-3 text-primary" />
                     {post.readingMinutes} min
                   </span>
                 </span>
@@ -330,7 +330,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                 </span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition group-hover:text-amber-600"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition group-hover:text-navy"
                 >
                   Read Guide
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -353,7 +353,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                   </span>
                   <span className="text-slate-400">{post.publishedAt}</span>
                   <span className="inline-flex items-center gap-1 text-slate-500">
-                    <Clock className="h-3 w-3 text-amber-500" />
+                    <Clock className="h-3 w-3 text-primary" />
                     {post.readingMinutes} min read
                   </span>
                 </div>

@@ -168,7 +168,7 @@ export default async function ProductDetailPage({
               <QuoteButton
                 partNumber={product.partNumber}
                 productName={product.displayTitle}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
               >
                 Request a Quote
               </QuoteButton>
@@ -430,7 +430,7 @@ export default async function ProductDetailPage({
               <QuoteButton
                 partNumber={product.partNumber}
                 productName={product.displayTitle}
-                className="mt-5 w-full rounded-xl bg-accent px-4 py-2.5 text-center text-xs font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover"
+                className="mt-5 w-full rounded-xl bg-primary px-4 py-2.5 text-center text-xs font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
               >
                 Email {SITE_CONFIG.email}
               </QuoteButton>

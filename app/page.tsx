@@ -172,21 +172,41 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. HERO SECTION — Clean light cool-grey canvas */}
-      <section className="relative border-b border-slate-200 bg-[#f0f2f5] text-slate-900">
-        <div className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
+      {/* 1. HERO SECTION — Full-size edge-to-edge aerospace components hero (Deep Slate & Cobalt) */}
+      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-[#dbe4f0] text-slate-900">
+        <Image
+          src="/images/hero-fullsize.jpg"
+          alt="Precision aerospace gas turbine rotors, stator vanes, hydraulic manifolds, control valves, and bearings"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-90 contrast-105"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(248,250,252,0.72)_0%,rgba(248,250,252,0.62)_50%,rgba(15,23,42,0.28)_78%,rgba(15,23,42,0.52)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(48rem_24rem_at_50%_30%,rgba(248,250,252,0.84)_0%,rgba(248,250,252,0.52)_58%,transparent_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(248,250,252,0.55)_0%,transparent_30%,rgba(241,245,249,0.78)_100%)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
           {/* Calm header block */}
           <div className="mx-auto max-w-3xl text-center">
-            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-600 sm:text-xs">
+            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-lg border border-slate-200/90 bg-white/95 px-3 py-1 text-[11px] font-medium text-slate-700 shadow-xs backdrop-blur sm:text-xs">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
               <span>Quotation-only B2B desk · Houston, TX</span>
             </p>
 
-            <h1 className="mt-5 font-display text-[2rem] leading-[1.08] font-medium tracking-[-0.025em] text-navy-deep sm:mt-6 sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
+            <h1 className="mt-5 font-display text-[1.95rem] leading-[1.08] font-medium tracking-[-0.025em] text-navy-deep sm:mt-6 sm:text-5xl lg:text-[4rem] lg:leading-[1.06]">
               Aircraft and gas turbine spares, sourced by quote
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-700 sm:mt-5 sm:text-base">
               WirePump supplies aircraft spare parts, industrial gas turbine
               components, instrumentation, valves, controls, and rotating
               equipment worldwide. Send part numbers, NSN, or CAGE codes for
@@ -194,13 +214,13 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:flex-row sm:items-center sm:gap-3">
-              <QuoteButton className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-navy-deep transition-colors hover:bg-accent-hover sm:w-auto sm:py-2.5">
+              <QuoteButton className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover sm:w-auto sm:py-2.5">
                 <Mail className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 Request a quote
               </QuoteButton>
               <Link
                 href="/products"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 sm:w-auto sm:py-2.5"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white/95 px-5 py-3 text-sm font-semibold text-slate-900 shadow-xs transition-colors hover:border-slate-400 hover:bg-white sm:w-auto sm:py-2.5"
               >
                 Browse catalog
                 <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -209,15 +229,17 @@ export default async function HomePage() {
           </div>
 
           {/* Search bar */}
-          <div className="mx-auto mt-10 max-w-2xl">
+          <div className="mx-auto mt-9 max-w-2xl sm:mt-10">
             <HeroSearch variant="light" />
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
-              <span>Common searches:</span>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
+              <span className="w-full text-center font-medium sm:w-auto sm:font-normal">
+                Common searches:
+              </span>
               {POPULAR_SEARCHES.slice(0, 5).map((term) => (
                 <Link
                   key={term.query}
                   href={`/products?q=${encodeURIComponent(term.query)}`}
-                  className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-navy-deep"
+                  className="rounded-md border border-slate-200/90 bg-white/95 px-2.5 py-1 font-medium text-slate-700 shadow-xs transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   {term.label}
                 </Link>
@@ -226,20 +248,20 @@ export default async function HomePage() {
           </div>
 
           {/* Raised Desk Panel — quiet chrome, tabular figures, nested radii */}
-          <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-20px_rgba(15,23,42,0.16)]">
+          <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-20px_rgba(15,23,42,0.16)] sm:mt-12">
             {/* Window bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#f6f7f9] px-5 py-3">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                <span className="ml-2 font-mono text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200 bg-[#f6f7f9] px-4 py-2.5 sm:px-5 sm:py-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-300" />
+                <span className="ml-1 truncate font-mono text-xs text-slate-500 sm:ml-2">
                   wirepump.com/request-a-quote
                 </span>
               </div>
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-navy-deep"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:text-navy-deep"
               >
                 <Phone className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.75} />
                 {SITE_CONFIG.phone}
@@ -466,7 +488,7 @@ export default async function HomePage() {
 
       {/* 6. INDUSTRIES WE SERVE */}
       <section className="relative isolate overflow-hidden bg-navy py-16 text-white sm:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(48rem_26rem_at_88%_0%,rgba(22,92,168,0.5),transparent_65%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(48rem_26rem_at_88%_0%,rgba(37,99,235,0.34),transparent_65%)]" />
         <div className="pointer-events-none absolute inset-0 bg-grid-dark" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -483,7 +505,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/industries"
-              className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition hover:border-accent hover:bg-accent hover:text-navy-deep sm:self-auto"
+              className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition hover:border-primary hover:bg-primary hover:text-white sm:self-auto"
             >
               All Industries
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -497,7 +519,7 @@ export default async function HomePage() {
                 href={`/industries/${ind.slug}`}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:bg-white/[0.085] hover:shadow-2xl"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent ring-1 ring-accent/20 transition duration-300 group-hover:bg-accent group-hover:text-navy-deep">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent ring-1 ring-accent/20 transition duration-300 group-hover:bg-primary group-hover:text-white">
                   <CategoryIcon categoryOrIcon={ind.icon} className="h-5 w-5" />
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-white transition group-hover:text-accent">
@@ -625,49 +647,49 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl bg-gradient-to-br from-navy-deep via-navy to-primary/80 p-5 text-white shadow-card sm:grid-cols-2 sm:p-6">
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent ring-1 ring-white/10">
                   <Phone className="h-4.5 w-4.5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
                     Direct Sales Desk
                   </p>
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="mt-0.5 block font-mono text-sm font-semibold transition hover:text-accent"
+                    className="mt-0.5 block truncate font-mono text-sm font-semibold transition hover:text-accent"
                   >
                     {SITE_CONFIG.phone}
                   </a>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent ring-1 ring-white/10">
                   <Mail className="h-4.5 w-4.5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
                     RFQ Email
                   </p>
                   <QuoteButton
                     subject="General Aviation & Turbine Inquiry"
-                    className="mt-0.5 block text-left font-mono text-sm font-semibold transition hover:text-accent"
+                    className="mt-0.5 block max-w-full truncate text-left font-mono text-sm font-semibold transition hover:text-accent"
                   >
                     {SITE_CONFIG.email}
                   </QuoteButton>
                 </div>
               </div>
-              <div className="flex items-center gap-3 border-t border-white/10 pt-4 sm:col-span-2">
+              <div className="flex min-w-0 items-center gap-3 border-t border-white/10 pt-4 sm:col-span-2">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent ring-1 ring-white/10">
                   <Inbox className="h-4.5 w-4.5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
                     General Inquiries
                   </p>
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="mt-0.5 block font-mono text-sm font-semibold transition hover:text-accent"
+                    className="mt-0.5 block truncate font-mono text-sm font-semibold transition hover:text-accent"
                   >
                     {SITE_CONFIG.contactEmail}
                   </a>
@@ -747,9 +769,9 @@ export default async function HomePage() {
       </div>
 
       {/* 10. BOTTOM CTA BAND */}
-      <section className="relative isolate overflow-hidden border-t border-border bg-[linear-gradient(135deg,#fff8ef_0%,#ffffff_48%,#e8f1fb_100%)] py-16 text-navy sm:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(38rem_22rem_at_88%_10%,rgba(247,148,29,0.16),transparent_68%),radial-gradient(34rem_20rem_at_6%_100%,rgba(22,92,168,0.14),transparent_68%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(11,34,57,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,34,57,0.045)_1px,transparent_1px)] bg-[length:52px_52px] [mask-image:linear-gradient(to_right,#000,transparent_75%)]" />
+      <section className="relative isolate overflow-hidden border-t border-border bg-[linear-gradient(135deg,#f8fafc_0%,#ffffff_48%,#eff6ff_100%)] py-16 text-navy sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(38rem_22rem_at_88%_10%,rgba(96,165,250,0.14),transparent_68%),radial-gradient(34rem_20rem_at_6%_100%,rgba(37,99,235,0.1),transparent_68%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.045)_1px,transparent_1px)] bg-[length:52px_52px] [mask-image:linear-gradient(to_right,#000,transparent_75%)]" />
         <div className="pointer-events-none absolute top-1/2 -left-20 h-56 w-56 -translate-y-1/2 rounded-full border border-accent/20" />
         <div className="pointer-events-none absolute top-1/2 -left-6 h-40 w-40 -translate-y-1/2 rounded-full border border-primary/10" />
 
@@ -780,7 +802,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <QuoteButton className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-bold text-navy-deep shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-accent-hover">
+            <QuoteButton className="group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-primary-hover">
               Request a Quote
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </QuoteButton>

@@ -163,7 +163,7 @@ export default function Footer({ categories }: FooterProps) {
             <div className="mt-5 flex flex-col gap-2.5">
               <QuoteButton
                 subject="Request a Quote — WirePump"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-center text-sm font-medium text-navy-deep transition-colors hover:bg-accent-hover"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-center text-sm font-semibold text-navy-deep shadow-sm transition-colors hover:bg-slate-100"
               >
                 Request a quote
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />

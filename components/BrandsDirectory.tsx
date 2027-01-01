@@ -326,7 +326,7 @@ export default function BrandsDirectory({ initialData }: BrandsDirectoryProps) {
                 <QuoteButton
                   subject={`RFQ: ${brand.name} Spare Parts`}
                   productName={brand.name}
-                  className="inline-flex items-center justify-center px-4 py-3 text-xs font-medium text-navy-deep transition-colors hover:bg-accent hover:text-navy-deep"
+                  className="inline-flex items-center justify-center px-4 py-3 text-xs font-medium text-navy-deep transition-colors hover:bg-primary hover:text-white"
                 >
                   Request quote
                 </QuoteButton>
@@ -463,7 +463,7 @@ export default function BrandsDirectory({ initialData }: BrandsDirectoryProps) {
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 placeholder="Page"
-                className="h-9 w-20 rounded-lg border border-slate-200 bg-white px-2.5 font-mono text-xs text-navy-deep outline-none tabular-nums focus:border-primary/50 focus:ring-2 focus:ring-primary/15"
+                className="h-9 w-20 rounded-lg border border-slate-200 bg-white px-2.5 font-mono text-base text-navy-deep outline-none tabular-nums focus:border-primary/50 focus:ring-2 focus:ring-primary/15 sm:text-xs"
               />
               <button
                 type="submit"
