@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
@@ -36,6 +37,12 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  verification: {
+    google: "Dr7nlWJLNFtLQoOAinse8bMdysJ3yO9k0ENJCDc5H0I",
+    other: {
+      "msvalidate.01": "49F1D9786DD0EE7E989DEA3F617D7A53",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -51,6 +58,17 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-white text-ink antialiased">
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KBW23BPM"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebsiteSchema()} />
         <Providers>

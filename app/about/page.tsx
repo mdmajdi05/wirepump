@@ -16,10 +16,11 @@ import {
 } from "lucide-react";
 import { getCatalogCountsAsync } from "@/lib/catalog-service";
 import { ABOUT_FAQS } from "@/lib/faqs";
-import { createPageMetadata } from "@/lib/seo";
+import { buildWebPageSchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
+import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
 
 export const dynamic = "force-dynamic";
@@ -111,6 +112,15 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          type: "AboutPage",
+          name: "About WirePump | Aviation & Turbine Parts Supply",
+          description:
+            "Learn about WirePump, a Houston-based B2B quotation supplier for aircraft spare parts, turbine components, instrumentation, valves, controls, and test equipment.",
+          path: "/about",
+        })}
+      />
       <section className="page-hero py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs

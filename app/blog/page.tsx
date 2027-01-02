@@ -7,11 +7,12 @@ import {
 } from "lucide-react";
 import { getBlogs, getSiteCategories } from "@/lib/data";
 import { BLOG_FAQS } from "@/lib/faqs";
-import { createPageMetadata } from "@/lib/seo";
+import { buildWebPageSchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 import BlogDirectory from "@/components/BlogDirectory";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
+import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
 
 export const metadata = createPageMetadata({
@@ -47,6 +48,15 @@ export default function BlogIndexPage() {
 
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          type: "Blog",
+          name: "Blog | Aviation & Turbine Procurement Guides",
+          description:
+            "Read technical B2B sourcing guides covering aviation RFQs, documentation and condition standards, gas turbine hot-section sourcing, rotating equipment, and AOG procurement.",
+          path: "/blog",
+        })}
+      />
       <section className="relative isolate overflow-hidden border-b border-slate-200 bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#eff6ff] py-14 text-navy-deep">
         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-200/35 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-slate-200/45 blur-3xl" />

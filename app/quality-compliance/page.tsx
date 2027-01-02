@@ -9,9 +9,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { QUALITY_FAQS } from "@/lib/faqs";
-import { createPageMetadata } from "@/lib/seo";
+import { buildWebPageSchema, createPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
+import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
 
 export const metadata = createPageMetadata({
@@ -83,6 +84,15 @@ const VERIFICATION_STEPS = [
 export default function QualityCompliancePage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          type: "WebPage",
+          name: "Quality & Compliance | WirePump Sourcing",
+          description:
+            "Review WirePump quality assurance practices: part-number verification, transparent condition definitions, release documentation checks, and export packaging standards.",
+          path: "/quality-compliance",
+        })}
+      />
       <section className="page-hero py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs

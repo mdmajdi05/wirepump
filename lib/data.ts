@@ -614,10 +614,6 @@ export function getIndustries(): IndustryItem[] {
   return getCategoriesBundle().industries;
 }
 
-export function getIndustryBySlug(slug: string): IndustryItem | undefined {
-  return getIndustries().find((i) => i.slug === slug);
-}
-
 export function getBrands(): BrandItem[] {
   if (!cachedBrands) {
     const rawBrands = readJson<

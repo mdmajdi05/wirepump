@@ -29,10 +29,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json(data, {
     headers: {
-      "Cache-Control":
-        source === "api"
-          ? "public, s-maxage=60, stale-while-revalidate=300"
-          : "public, s-maxage=300, stale-while-revalidate=600",
+      "Cache-Control": "no-store, max-age=0",
       "X-Catalog-Source": source,
     },
   });

@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import { getCatalogCountsAsync, queryProductsAsync } from "@/lib/catalog-service";
 import { PRODUCTS_FAQS } from "@/lib/faqs";
-import { createPageMetadata } from "@/lib/seo";
+import { buildWebPageSchema, createPageMetadata } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CatalogBrowser from "@/components/CatalogBrowser";
 import FaqAccordion from "@/components/FaqAccordion";
+import JsonLd from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,15 @@ export default async function ProductsPage() {
 
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          type: "CollectionPage",
+          name: "Products Catalog | Search Aviation & Turbine Parts",
+          description:
+            "Search and filter aviation and industrial gas turbine spare parts by category, OEM brand, part number, NSN, or CAGE code. Request B2B quotes from WirePump.",
+          path: "/products",
+        })}
+      />
       <section className="page-hero py-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs

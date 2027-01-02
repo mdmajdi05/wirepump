@@ -26,7 +26,7 @@ export function createPageMetadata({
   title,
   description,
   path,
-  ogImage = "/images/hero-aviation-light.jpg",
+  ogImage = "/images/hero-fullsize.jpg",
   noIndex = false,
   keywords,
 }: MetaParams): Metadata {
@@ -320,6 +320,35 @@ export function buildContactPageSchema() {
     inLanguage: "en-US",
     description: `Contact ${SITE_CONFIG.name} in Houston, Texas for B2B aviation and turbine spare parts quotations.`,
     mainEntity: {
+      "@id": ORG_ID,
+    },
+  };
+}
+
+export function buildWebPageSchema({
+  type = "WebPage",
+  name,
+  description,
+  path,
+}: {
+  type?: "WebPage" | "AboutPage" | "CollectionPage" | "Blog" | "ContactPage";
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const url = `${SITE_CONFIG.url}${path === "/" ? "" : path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    name,
+    description,
+    url,
+    inLanguage: "en-US",
+    isPartOf: {
+      "@id": WEBSITE_ID,
+    },
+    about: {
       "@id": ORG_ID,
     },
   };

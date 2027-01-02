@@ -10,10 +10,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { RFQ_FAQS } from "@/lib/faqs";
-import { createPageMetadata } from "@/lib/seo";
+import { buildWebPageSchema, createPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqAccordion from "@/components/FaqAccordion";
+import JsonLd from "@/components/JsonLd";
 import QuoteButton from "@/components/QuoteButton";
 import RfqFormWithQuery from "@/components/RfqFormWithQuery";
 
@@ -78,6 +79,15 @@ Notes: [Urgency, core exchange, freight terms, or alternate part numbers]`;
 export default function RequestAQuotePage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          type: "ContactPage",
+          name: "Request a Quote (RFQ) | WirePump B2B Supply",
+          description:
+            "Submit a B2B Request for Quotation for aircraft spare parts, turbine components, instrumentation, valves, rotating equipment, and test equipment from WirePump in Houston, TX.",
+          path: "/request-a-quote",
+        })}
+      />
       <section className="page-hero py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs

@@ -366,8 +366,6 @@ export const BLOG_FAQS: FaqItem[] = [
   },
 ];
 
-export const GENERAL_FAQS: FaqItem[] = HOME_FAQS;
-
 export function getCategoryFaqs(category: SiteCategory): FaqItem[] {
   return [
     {
